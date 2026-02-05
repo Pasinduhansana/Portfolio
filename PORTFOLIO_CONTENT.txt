@@ -1,0 +1,281 @@
+═══════════════════════════════════════════════════════════════════
+                    PORTFOLIO CONTENT REFERENCE FILE
+═══════════════════════════════════════════════════════════════════
+Last Updated: February 5, 2026
+This file contains all your portfolio details for easy reference and editing.
+
+═══════════════════════════════════════════════════════════════════
+                        CONTACT INFORMATION
+═══════════════════════════════════════════════════════════════════
+Email: gallagepasinduhansana@gmail.com
+Phone: +94 74 160 5140
+Location: Elpitiya, Sri Lanka
+GitHub: https://github.com/Pasinduhansana
+LinkedIn: https://linkedin.com/in/pasinduhansana
+
+═══════════════════════════════════════════════════════════════════
+                           EDUCATION
+═══════════════════════════════════════════════════════════════════
+
+[2022-2026]
+Degree: BSc (Hons) in Information Technology Specialising in information technology
+Institution: Sri Lanka Institute of Information Technology - SLIIT
+Location: Malabe, Sri Lanka
+GPA: 3.47/4.0
+
+Description:
+Completed coursework in software engineering, web development, and database management. Worked on group projects involving full-stack development. Conducting research on emerging technologies in IT. Engaged in extracurricular activities and student organizations. Built and deployed multiple real-world web applications using React and Firebase. Actively mentored peers in coding best practices and project development. Participated in workshops on cloud computing and DevOps practices. Contributed to open-source projects and community initiatives.
+
+═══════════════════════════════════════════════════════════════════
+                        WORK EXPERIENCE
+═══════════════════════════════════════════════════════════════════
+
+1. INQUBE GLOBAL PVT.LTD
+   Period: 2022-2025
+   Title: Executive - Supply Chain Analyst
+   
+   Description:
+   Involved in process automation and supply chain analytics, focusing on data-driven decision-making and operational efficiency. Spearheaded process automation initiatives across the supply chain using Macro/Power Automate/Python and VB.NET, reducing manual workload and enhancing operational efficiency. Designed and deployed cloud-based tracking analysis tools to streamline supply chain workflows, with a focus on data-driven decision-making and real-time visibility. Designed real-time dashboards to visualize supply chain KPIs such as inventory turnover, order accuracy, and fulfillment rate. Monitoring the supplier performance and Inventory D2D Control. Identified inefficiencies and implemented workflow optimizations to improve supply chain performance. Collaborated with cross-functional teams to gather requirements and deliver tailored solutions. Conducted training sessions for end-users to ensure smooth adoption of new tools and processes. Shipments follow-up and Ensuring the material availability and on-time delivery. Monitoring supplier payment flows, ensuring timely and accurate transactions, identifying any delays or discrepancies, and supplier relationships.
+
+2. WEBMINDS
+   Period: 2024 - (6 Month - Part time)
+   Title: Associate - Full Stack Developer
+   
+   Description:
+   Developed and maintained full-stack web Applications. Built and deployed 10+ full-stack applications & web sites for various clients. Implemented RESTful APIs using Node.js and Express. Designed and developed modern user-friendly interfaces with React. Implemented real-time features using WebSocket technology. Worked with cloud services (AWS, Azure) for deployment. Participated in Agile development process and sprint planning. Integrated third-party APIs and payment gateways. Created unit tests and performed debugging. Participated in client meetings to gather requirements. Provided technical support and troubleshooting. Conducted performance testing and optimization.
+
+3. FREELANCE
+   Period: Part time
+   Title: Freelance Software Developer and Designer
+   
+   Description:
+   Designed and developed websites, softwares and UI for various clients. Designed user interfaces and user experiences for web applications. Collaborated with clients to gather requirements and feedback. Utilized Figma and Adobe XD for UI/UX design. Implemented front-end frameworks like Bootstrap and Tailwind CSS. Managed project timelines and delivered on schedule. Developed responsive designs for various devices.
+
+═══════════════════════════════════════════════════════════════════
+                            SKILLS
+═══════════════════════════════════════════════════════════════════
+
+CODING SKILLS:
+• React/Next.js
+• JavaScript
+• TypeScript
+• HTML/CSS
+• Tailwind
+• Node.js
+• C# / VB.Net
+• Python
+• Xamarin.Forms
+• WPF-XAML
+• PHP
+• .NET Framework
+• C++
+• Java
+• Spring Boot
+
+PROFESSIONAL SKILLS:
+• UI/UX Design (Figma, XD, Photoshop)
+• Microsoft 365 & Office Suite
+• VBA & Macros
+• Power BI
+• Power Apps
+• Power Automate
+• Git & GitHub
+• Database (SQL, MySQL, SQLite)
+• NoSQL (Firebase, MongoDB)
+• Hardware & System Config
+
+GENERAL SKILLS:
+• Communication
+• Problem Solving
+• Critical Thinking
+• Project Management
+• Team Leadership
+
+═══════════════════════════════════════════════════════════════════
+                    FEATURED PROJECTS (3)
+═══════════════════════════════════════════════════════════════════
+
+1. NATURAL DISASTER MANAGEMENT SYSTEM
+   ID: disaster-management
+   Category: Web Projects
+   Featured: YES
+   
+   Description:
+   App for disaster reporting, community funding, dashboard features, and AI-based disaster prediction with real-time updates.
+   
+   Technologies:
+   • MERN
+   • TailwindCSS
+   • Python
+   • Stripe
+   • AI Prediction Model
+   
+   Demo: https://guardianearth.netlify.app/
+   Repository: https://github.com/Pasinduhansana/Natural-Disaster-Management-System.git
+
+2. STELLARQUEST - ASTRONOMY E-COMMERCE WEB APP
+   ID: stellar-quest
+   Category: Web Projects
+   Featured: YES
+   
+   Description:
+   Interactive space exploration platform with e-commerce, educational guides, and community features built with modern web technologies.
+   
+   Technologies:
+   • React
+   • Firebase
+   • TailwindCSS
+   • Spring Boot
+   • Next.js
+   • Three.js
+   
+   Demo: (Not available)
+   Repository: https://github.com/Pasinduhansana/StellarQuest.git
+
+3. SUPPLIER PO TRACKER V0.1
+   ID: po-tracker
+   Category: Applications
+   Featured: YES
+   
+   Description:
+   A robust C#/WPF desktop app for supplier PO tracking with real-time notifications, dashboard, and risk mitigation features.
+   
+   Technologies:
+   • C#
+   • WPF
+   • Desktop Application
+   • Real-time Notifications
+   • Dashboard UI
+   • Supplier Management
+   
+   Demo: (Not available)
+   Repository: https://github.com/Pasinduhansana/PO-Tracker.git
+
+═══════════════════════════════════════════════════════════════════
+                      OTHER PROJECTS (4)
+═══════════════════════════════════════════════════════════════════
+
+1. STAFF MANAGEMENT SYSTEM
+   ID: staff-management
+   Category: Web Projects
+   
+   Description:
+   A web-based platform for managing employee records, leave requests, and attendance with role-based access.
+   
+   Technologies:
+   • Java
+   • MySQL
+   • HTML/CSS
+   • Servlets
+   
+   Demo: (Not available)
+   Repository: https://github.com/Pasinduhansana/staff-management-system
+
+2. LEARNING MANAGEMENT SYSTEM (LMS)
+   ID: lms
+   Category: Web Projects
+   
+   Description:
+   An LMS designed to deliver educational content, track learner progress, and manage course interactions.
+   
+   Technologies:
+   • PHP
+   • MySQL
+   • Bootstrap
+   • JavaScript
+   
+   Demo: (Not available)
+   Repository: https://github.com/Pasinduhansana/LMS
+
+3. THREAD ANALYSIS DASHBOARD
+   ID: thread-analysis
+   Category: Macro Projects
+   
+   Description:
+   A data visualization dashboard for analyzing thread production metrics and quality across units.
+   
+   Technologies:
+   • Power BI
+   • SQL
+   • Excel
+   • DAX
+   
+   Demo: (Not available)
+   Repository: https://github.com/Pasinduhansana/thread-analysis-dashboard
+
+4. WRAPOS - POINT OF SALE SYSTEM
+   ID: wrapos
+   Category: Applications
+   
+   Description:
+   A custom POS solution for retail environments, enabling real-time sales tracking, inventory control, and secure billing.
+   
+   Technologies:
+   • C#
+   • WPF
+   • Sqlite
+   • MVVM
+   
+   Demo: (Not available)
+   Repository: https://github.com/Pasinduhansana/WRAPOS
+
+═══════════════════════════════════════════════════════════════════
+              ADDITIONAL PROJECTS (from projectData.js)
+═══════════════════════════════════════════════════════════════════
+
+1. FITNESS TRACKER MOBILE APP
+   ID: mobile-app
+   Categories: mobile
+   
+   Description:
+   A cross-platform mobile application for tracking workouts, nutrition, and fitness goals with social features.
+   
+   Technologies:
+   • Flutter
+   • Firebase
+   • RESTful API
+   • SQLite
+   
+   Demo: (Not available)
+   Repository: https://github.com/Pasinduhansana/fitness-tracker
+
+2. INVENTORY MANAGEMENT SYSTEM
+   ID: inventory-system
+   Categories: web, data
+   
+   Description:
+   A comprehensive system for tracking inventory levels, orders, sales, and deliveries for small to medium businesses.
+   
+   Technologies:
+   • React
+   • Node.js
+   • MongoDB
+   • Express
+   
+   Demo: (Not available)
+   Repository: https://github.com/Pasinduhansana/inventory-system
+
+═══════════════════════════════════════════════════════════════════
+                          NOTES
+═══════════════════════════════════════════════════════════════════
+
+TO UPDATE YOUR PORTFOLIO:
+1. Edit this text file with your changes
+2. Update the corresponding JavaScript files:
+   - src/data/portfolioData.js
+   - src/lib/projectData.js
+
+FILE LOCATIONS:
+- Main data: src/data/portfolioData.js
+- Project data: src/lib/projectData.js
+- Resume PDF: src/assets/Pasindu Hansana CV.pdf
+
+IMPORTANT:
+- Keep project IDs consistent across all files
+- Maintain proper formatting when copying to JS files
+- Test live demo links before adding them
+- Ensure repository links are accessible
+
+═══════════════════════════════════════════════════════════════════
+                        END OF FILE
+═══════════════════════════════════════════════════════════════════
