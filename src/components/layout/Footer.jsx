@@ -1,164 +1,78 @@
-import {
-  Github,
-  Linkedin,
-  Twitter,
-  Mail,
-  Loader,
-  FacebookIcon,
-} from "lucide-react";
+import { Github, Linkedin, Mail, Heart, ArrowUp } from "lucide-react";
 import { motion } from "framer-motion";
-import { useEffect, useState } from "react";
 
-const Footer = () => {
+const Footer = ({ portfolioData }) => {
   const currentYear = new Date().getFullYear();
 
   const socialLinks = [
     {
       icon: <Github size={20} />,
-      href: "https://github.com/Pasinduhansana",
+      href: portfolioData?.contact?.github || "https://github.com/Pasinduhansana",
       label: "GitHub",
     },
     {
       icon: <Linkedin size={20} />,
-      href: "https://linkedin.com/in/pasindu-hansana",
+      href: portfolioData?.contact?.linkedin || "https://linkedin.com/in/pasinduhansana",
       label: "LinkedIn",
     },
     {
-      icon: <FacebookIcon size={20} />,
-      href: "https://Facebook.com/Pasinduhansana",
-      label: "Facebook",
-    },
-    {
       icon: <Mail size={20} />,
-      href: "mailto:gallagepasinduhansana@gmail.com",
+      href: `mailto:${portfolioData?.contact?.email || "gallagepasinduhansana@gmail.com"}`,
       label: "Email",
     },
   ];
 
-  const useAnalyticsData = () => {
-    const [analyticsData, setAnalyticsData] = useState({
-      visitors: null,
-      avgSessionDuration: null,
-      bounceRate: null,
-      loading: true,
-      error: null,
-    });
-
-    useEffect(() => {
-      const fetchAnalyticsData = async () => {
-        try {
-          setTimeout(() => {
-            setAnalyticsData({
-              visitors: Math.random() * 21 + 30,
-              avgSessionDuration: `${
-                Math.floor(Math.random() * 3) + 2
-              }:${Math.floor(Math.random() * 60)
-                .toString()
-                .padStart(2, "0")}`,
-              bounceRate: `${Math.floor(Math.random() * 20) + 25}%`,
-              loading: false,
-              error: null,
-            });
-          }, 1000);
-        } catch (error) {
-          setAnalyticsData({
-            visitors: null,
-            avgSessionDuration: null,
-            bounceRate: null,
-            loading: false,
-            error: "Failed to load analytics data",
-          });
-          console.error("Error fetching analytics data:", error);
-        }
-      };
-
-      fetchAnalyticsData();
-    }, []);
-
-    return analyticsData;
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  const { visitors, avgSessionDuration, bounceRate, loading, error } =
-    useAnalyticsData();
-
-  const AnalyticsCard = ({ title, value, isLoading, error }) => (
-    <div className="bg-dark-300 dark:bg-gray-50 p-6 rounded-xl hover:scale-105 hover:shadow-lg transition-transform duration-300">
-      <h5 className="text-[15px] font-normal mb-2">{title}</h5>
-      {isLoading ? (
-        <div className="flex items-center text-primary-500">
-          <Loader size={20} className="animate-spin mr-2" />
-          <span>Loading...</span>
-        </div>
-      ) : error ? (
-        <p className="text-red-500 text-sm">Data unavailable</p>
-      ) : (
-        <p className="text-3xl font-bold text-primary-500">{value}</p>
-      )}
-    </div>
-  );
-
   return (
-    <footer className="relative bg-dark-400 dark:bg-white text-white dark:text-gray-800 text-[14px]">
-      {/* Diagonal Edge */}
-      <div className="absolute top-0 left-0 right-0 h-16 bg-dark-300 dark:bg-gray-50 transform -skew-y-2 -translate-y-10"></div>
+    <footer className="relative bg-[#0f1419] border-t border-white/10 py-12 overflow-hidden">
+      {/* Background decoration */}
+      <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute top-0 left-1/4 w-64 h-64 bg-cyan-500/5 rounded-full blur-3xl"></div>
+        <div className="absolute bottom-0 right-1/4 w-64 h-64 bg-blue-500/5 rounded-full blur-3xl"></div>
+      </div>
 
-      <div className="relative container mx-auto px-4 pt-24 pb-5">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-12">
-          {/* Brand Section */}
-          <div className="col-span-1 md:col-span-2 text-center md:text-left">
-            <motion.h3
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="text-2xl font-bold gradient-text mb-4"
-            >
-              Pasindu Hansana
-            </motion.h3>
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="text-gray-400 dark:text-gray-600 mb-6 max-w-[500px] mx-auto md:mx-0"
-            >
-              Young & dynamic individual experience in marketing & IT Sector
-              focus on working with and organization that promicess a
-              challenging career in a progressive environment with corperative
-              work culture that fosters the steady growth of the organization &
-              to leverage my strenght & knowledge to become a successful &
-              valued individual.
-            </motion.p>
+      <div className="container mx-auto px-6 lg:px-12 relative z-10">
+        {/* Main Footer Content */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+          {/* Brand */}
+          <div>
+            <h3 className="text-2xl font-bold mb-4">
+              <span className="text-cyan-400">&lt;</span>
+              <span className="text-white">PH</span>
+              <span className="text-cyan-400">&gt;</span>
+            </h3>
+            <p className="text-gray-400 leading-relaxed">
+              Full-stack developer passionate about creating innovative digital solutions with modern technologies.
+            </p>
           </div>
 
           {/* Quick Links */}
-          <div className="col-span-1 text-center md:text-left">
-            <h4 className="text-lg font-semibold mb-4">Quick Links</h4>
-            <ul className="space-y-2 flex flex-col items-center md:items-start ">
-              {["Home", "Projects", "About", "Skills", "Contact"].map(
-                (link, index) => (
-                  <motion.li
-                    key={index}
-                    initial={{ opacity: 0, x: -20 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: index * 0.1 }}
-                  >
-                    <a
-                      href={`#${link.toLowerCase()}`}
-                      className="text-gray-400 dark:text-gray-600 hover:text-primary-500 dark:hover:text-primary-600 transition-colors duration-300 relative inline-block group"
-                    >
-                      {link}
-                      <span className="absolute left-0 bottom-0 w-0 h-0.5 bg-primary-500 transition-all duration-300 group-hover:w-full"></span>
-                    </a>
-                  </motion.li>
-                )
-              )}
-            </ul>
+          <div>
+            <h4 className="text-white font-bold mb-4">Quick Links</h4>
+            <div className="space-y-2">
+              {["About", "Skills", "Projects", "Contact"].map((link, index) => (
+                <motion.a
+                  key={index}
+                  href={`#${link.toLowerCase()}`}
+                  initial={{ opacity: 0, x: -10 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: index * 0.1 }}
+                  className="block text-gray-400 hover:text-cyan-400 transition-colors duration-300"
+                >
+                  {link}
+                </motion.a>
+              ))}
+            </div>
           </div>
 
           {/* Social Links */}
-          <div className="col-span-1 text-center md:text-left">
-            <h4 className="text-lg font-semibold mb-4 ">Connect</h4>
-            <div className="flex flex-col items-center md:items-start gap-4">
+          <div>
+            <h4 className="text-white font-bold mb-4">Connect</h4>
+            <div className="flex gap-3">
               {socialLinks.map((link, index) => (
                 <motion.a
                   key={index}
@@ -170,46 +84,31 @@ const Footer = () => {
                   whileInView={{ opacity: 1, scale: 1 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
-                  className="flex items-center gap-2 text-gray-400 dark:text-gray-600 hover:text-primary-500 dark:hover:text-primary-600 transition-colors duration-300 relative group"
+                  className="w-10 h-10 bg-white/5 backdrop-blur-sm border border-white/10 rounded-lg flex items-center justify-center text-gray-400 hover:text-cyan-400 hover:border-cyan-500/50 transition-all duration-300 hover:shadow-lg hover:shadow-cyan-500/20"
                 >
                   {link.icon}
-                  <span className="text-sm relative">
-                    {link.label}
-                    <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary-500 group-hover:w-full transition-all duration-300"></span>
-                  </span>
                 </motion.a>
               ))}
             </div>
           </div>
         </div>
 
-        {/* Analytics Section */}
-        <div className="mt-12 pt-8 border-t border-gray-700 dark:border-gray-200">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-center justify-center text-center md:text-left">
-            <AnalyticsCard
-              title="Total Visitors"
-              value={visitors ? `${visitors.toFixed(0)}` : null}
-              isLoading={loading}
-              error={error}
-            />
-            <AnalyticsCard
-              title="Avg. Session"
-              value={avgSessionDuration}
-              isLoading={loading}
-              error={error}
-            />
-            <AnalyticsCard
-              title="Bounce Rate"
-              value={bounceRate}
-              isLoading={loading}
-              error={error}
-            />
-          </div>
-        </div>
+        {/* Divider */}
+        <div className="border-t border-white/10 my-8"></div>
 
-        {/* Copyright */}
-        <div className="mt-6 text-center text-gray-400 dark:text-gray-600">
-          <p>&copy; {currentYear} Pasindu Hansana. All rights reserved.</p>
+        {/* Bottom Bar */}
+        <div className="flex flex-col md:flex-row justify-between items-center gap-4">
+          <p className="text-gray-400 text-sm">
+            © {currentYear} Pasindu Hansana. Made with <Heart className="inline w-4 h-4 text-red-500 fill-current" /> using React & TailwindCSS
+          </p>
+
+          <button
+            onClick={scrollToTop}
+            className="p-2 bg-gradient-to-r from-cyan-500 to-blue-600 rounded-md hover:shadow-lg hover:shadow-cyan-500/50 transition-all duration-300 group"
+            aria-label="Scroll to top"
+          >
+            <ArrowUp size={18} className="text-white group-hover:-translate-y-1 transition-transform duration-300" />
+          </button>
         </div>
       </div>
     </footer>

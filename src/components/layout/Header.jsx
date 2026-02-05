@@ -1,12 +1,10 @@
 import { useState, useEffect } from "react";
-import { Menu, X, Sun, Moon } from "lucide-react";
+import { Menu, X, Download } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import useThemeStore from "../../store/themeStore";
 
-const Header = () => {
+const Header = ({ portfolioData }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const { theme, toggleTheme } = useThemeStore();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -19,10 +17,6 @@ const Header = () => {
     };
   }, []);
 
-  useEffect(() => {
-    document.documentElement.classList.toggle("dark", theme === "dark");
-  }, [theme]);
-
   const scrollToSection = (id) => {
     const element = document.getElementById(id);
     if (element) {
@@ -32,30 +26,30 @@ const Header = () => {
   };
 
   const navItems = [
-    { name: "Home", id: "home" },
-    { name: "Projects", id: "projects", isLink: true, url: "/projects" },
     { name: "About", id: "about" },
     { name: "Skills", id: "skills" },
+    { name: "Projects", id: "projects" },
     { name: "Contact", id: "contact" },
   ];
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled
-          ? "bg-dark-300/90 dark:bg-white/90 backdrop-blur-md py-4 shadow-lg"
-          : "bg-transparent py-6"
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+        isScrolled ? "bg-[#1a1f35]/80 backdrop-blur-xl py-4 shadow-lg shadow-black/20" : "bg-transparent py-6"
       }`}
     >
-      <div className="container mx-auto px-4 flex justify-between items-center">
+      <div className="container mx-auto px-8 lg:px-16 flex justify-between items-center">
+        {/* Logo */}
         <motion.div
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.5 }}
-          className="flex flex-row text-2xl font-bold"
+          className="flex items-center gap-2"
         >
-          <a href="#home" className="gradient-text">
-            PH
+          <a href="#home" className="text-2xl font-bold text-white hover:text-cyan-400 transition-colors duration-300 flex items-center gap-2">
+            <span className="text-cyan-400">&lt;</span>
+            <span>Pasindu Hansana</span>
+            <span className="text-cyan-400">&gt;</span>
           </a>
         </motion.div>
 
@@ -64,65 +58,43 @@ const Header = () => {
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.2 }}
-          className="hidden md:flex items-center space-x-8"
+          className="hidden md:flex items-center gap-10"
         >
-          {navItems.map((item) =>
-            item.isLink ? (
-              <a
-                key={item.id}
-                href={item.url}
-                className="text-white dark:text-gray-800 hover:text-primary-500 dark:hover:text-primary-600 transition-colors duration-300 relative inline-block group"
-              >
-                {item.name}
-                <span className="absolute left-0 bottom-0 w-0 h-0.5 bg-primary-500 transition-all duration-300 group-hover:w-full"></span>
-              </a>
-            ) : (
-              <button
-                key={item.id}
-                onClick={() => scrollToSection(item.id)}
-                className="text-white dark:text-gray-800 hover:text-primary-500 dark:hover:text-primary-600 transition-colors duration-300 relative inline-block group"
-              >
-                {item.name}
-                <span className="absolute left-0 bottom-0 w-0 h-0.5 bg-primary-500 transition-all duration-300 group-hover:w-full"></span>
-              </button>
-            )
+          {navItems.map((item, index) => (
+            <motion.button
+              key={item.id}
+              onClick={() => scrollToSection(item.id)}
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.3 + index * 0.1 }}
+              className="text-gray-300 hover:text-white transition-all duration-300 relative group text-xs font-medium"
+            >
+              {item.name}
+              <span className="absolute left-0 -bottom-1 w-0 h-0.5 bg-gradient-to-r from-cyan-400 to-blue-500 transition-all duration-300 group-hover:w-full"></span>
+            </motion.button>
+          ))}
+
+          {/* Resume Button */}
+          {portfolioData?.resumeUrl && (
+            <motion.a
+              href={portfolioData.resumeUrl}
+              download
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.5, delay: 0.7 }}
+              className="px-4 py-2 bg-gradient-to-r from-cyan-500 to-blue-600 text-white rounded-md hover:shadow-lg hover:shadow-cyan-500/50 transition-all duration-300 flex items-center gap-2 text-xs font-medium"
+            >
+              <Download size={14} />
+              Resume
+            </motion.a>
           )}
-
-          {/* Theme Toggle */}
-          <button
-            onClick={toggleTheme}
-            className="p-2 rounded-full bg-dark-200 dark:bg-gray-100 hover:bg-dark-100 dark:hover:bg-gray-200 transition-colors duration-300"
-            aria-label="Toggle theme"
-          >
-            {theme === "dark" ? (
-              <Sun className="w-5 h-5 text-primary-500" />
-            ) : (
-              <Moon className="w-5 h-5 text-primary-500" />
-            )}
-          </button>
-
-          <a href="#contact" className="h-[36px] btn btn-primary">
-            Let's Talk
-          </a>
         </motion.nav>
 
         {/* Mobile Menu Button */}
-        <div className="md:hidden flex items-center gap-4">
-          <button
-            onClick={toggleTheme}
-            className="p-2 rounded-full bg-dark-200 dark:bg-gray-100"
-            aria-label="Toggle theme"
-          >
-            {theme === "dark" ? (
-              <Sun className="w-5 h-5 text-primary-500" />
-            ) : (
-              <Moon className="w-5 h-5 text-primary-500" />
-            )}
-          </button>
-
+        <div className="md:hidden">
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="text-white dark:text-gray-800"
+            className="text-white p-2"
             aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
           >
             {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
@@ -138,39 +110,29 @@ const Header = () => {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.3 }}
-            className="md:hidden  bg-dark-200 dark:bg-white border-t border-white/10 dark:border-gray-200"
+            className="md:hidden bg-[#1a1f35]/95 backdrop-blur-xl border-t border-cyan-500/20"
           >
-            <div className="container mx-auto px-4 py-4 flex flex-col space-y-4">
-              {navItems.map((item) =>
-                item.isLink ? (
-                  <button>
-                    <a
-                      key={item.id}
-                      href={item.url}
-                      className="text-white dark:text-gray-800 py-2 hover:text-primary-500 dark:hover:text-primary-600 transition-colors duration-300"
-                    >
-                      {item.name}
-                    </a>{" "}
-                  </button>
-                ) : (
-                  <button
-                    key={item.id}
-                    onClick={() => scrollToSection(item.id)}
-                    className="text-white dark:text-gray-800 py-2 hover:text-primary-500 dark:hover:text-primary-600 transition-colors duration-300"
-                  >
-                    {item.name}
-                  </button>
-                )
-              )}
-              <button>
-                <a
-                  href="#contact"
-                  className="h-[34px] w-[120px] btn btn-primary py-0 text-center"
-                  onClick={() => scrollToSection("contact")}
+            <div className="container mx-auto px-6 py-6 flex flex-col gap-4">
+              {navItems.map((item) => (
+                <button
+                  key={item.id}
+                  onClick={() => scrollToSection(item.id)}
+                  className="text-gray-300 hover:text-white py-2 transition-colors duration-300 text-left uppercase tracking-wider"
                 >
-                  Let's Talk
+                  {item.name}
+                </button>
+              ))}
+
+              {portfolioData?.resumeUrl && (
+                <a
+                  href={portfolioData.resumeUrl}
+                  download
+                  className="px-5 py-2.5 bg-gradient-to-r from-cyan-500 to-blue-600 text-white rounded-lg hover:shadow-lg hover:shadow-cyan-500/50 transition-all duration-300 flex items-center justify-center gap-2 text-sm font-medium uppercase tracking-wider mt-2"
+                >
+                  <Download size={16} />
+                  Download Resume
                 </a>
-              </button>
+              )}
             </div>
           </motion.div>
         )}
