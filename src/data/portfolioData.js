@@ -1,0 +1,270 @@
+// ============================================================
+//  PORTFOLIO DATA — edit everything here, nowhere else
+// ============================================================
+
+export const personal = {
+  name: "Pasindu Hansana",
+  role: "Software Engineer",
+  tagline: "I build intelligent software — from scalable APIs to ML systems — that ships to production.",
+  location: "Sri Lanka",
+  email: "gallagepasinduhansana@gmail.com",
+  github: "https://github.com/pasindu-hansana",
+  linkedin: "https://linkedin.com/in/pasindu-hansana",
+  portfolio: "#",
+  availableForWork: true,
+};
+
+export const about = {
+  headline: "Engineering is craft. I treat it that way.",
+  bio: "Final-year IT student at SLIIT with three years of industry experience across FinTech, supply chain, and AI research. I've taken products from whiteboard to production — building the backend, the frontend, the pipelines, and occasionally the ML models powering it all.",
+  bio2: "My research on an IoT–AI disaster management framework was accepted and published at ICTICM 2026. Outside of work, I'm obsessed with systems that are both reliable and elegant.",
+};
+
+export const projects = [
+  {
+    id: "smart-camp-box",
+    title: "Smart Camp Box",
+    subtitle: "IoT & AI Disaster Relief System",
+    year: "2026",
+    tag: "Published — ICTICM 2026",
+    type: "Research / Full Stack",
+    color: "#2a1810",
+    accent: "#f97316",
+    cover: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=1200&q=80",
+    summary: "An integrated IoT–AI framework for managing disaster relief camps in Sri Lanka, published at ICTICM 2026.",
+    description: `Smart Camp Box is Sri Lanka's first unified disaster relief camp management platform, integrating three intelligent subsystems into a single deployable solution for relief coordinators.\n\nThe system includes real-time flood and landslide risk monitoring using GPS elevation analysis, river gauge data, and watershed modelling. PAGES (Psycho-Attentional Gated Educational System) provides adaptive education support for children displaced in camps. SAAMP (Semantic-Aware Adaptive Message Prioritization) intelligently routes and prioritises MQTT messages under constrained network conditions.\n\nWe also developed Sri Lanka's first unified flood intelligence API — a single endpoint combining multiple live data sources for localised flood forecasting.`,
+    role: "Lead Developer & Researcher",
+    team: ["Kashmira S S", "Hansana G P", "Deerasinghe A D S N S"],
+    supervisor: "Prof. Anuradha Jayakody & Ms. Shashika Lokuliyana",
+    tech: ["MERN Stack", "Python", "TensorFlow", "IoT", "MQTT", "REST APIs", "Tailwind CSS"],
+    highlights: [
+      "Published at ICTICM 2026",
+      "3 intelligent subsystems in one platform",
+      "Sri Lanka's first unified flood intelligence API",
+      "Real-time multi-source crisis coordination",
+    ],
+    resources: {
+      images: [
+        { url: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=800&q=80", caption: "IoT sensor network architecture" },
+        { url: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&q=80", caption: "Real-time data dashboard" },
+        { url: "https://images.unsplash.com/photo-1504639725590-34d0984388bd?w=800&q=80", caption: "Flood intelligence API integration" },
+        { url: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&q=80", caption: "Camp management interface" },
+      ],
+      videos: [
+        { url: "https://www.youtube.com/embed/dQw4w9WgXcQ", thumbnail: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=800&q=80", caption: "System demo walkthrough" },
+      ],
+    },
+  },
+  {
+    id: "billypay",
+    title: "BillyPay",
+    subtitle: "Payment Processing Platform",
+    year: "2026",
+    tag: "Production",
+    type: "FinTech / Full Stack",
+    color: "#1a1810",
+    accent: "#fb923c",
+    cover: "https://images.unsplash.com/photo-1563986768609-322da13575f3?w=1200&q=80",
+    summary: "A full-stack payment platform with Monoova integration, Keycloak RBAC auth, real-time monitoring, and automated reconciliation.",
+    description: `BillyPay is a production payment platform built for Advantage Group Australia. I led development from system design through to production deployment.\n\nThe backend is built on Node.js and Express.js with MongoDB, exposing RESTful APIs for payment processing, transaction management, and reconciliation. Authentication is handled via Keycloak with role-based access control.\n\nThe frontend (Next.js + TypeScript + Tailwind CSS) features real-time transaction dashboards, anomaly highlighting, and a clean audit trail UI. The full CI/CD pipeline runs on GitLab with Docker containerisation and deployment to company-hosted production servers.`,
+    role: "Full Stack Developer (Intern)",
+    team: ["Advantage Group Australia"],
+    supervisor: null,
+    tech: ["Next.js", "TypeScript", "Node.js", "Express.js", "MongoDB", "Keycloak", "Docker", "GitLab CI/CD"],
+    highlights: [
+      "End-to-end ownership from design to production",
+      "Keycloak RBAC authentication",
+      "Real-time transaction monitoring",
+      "GitLab CI/CD with Docker",
+    ],
+    resources: {
+      images: [
+        { url: "https://images.unsplash.com/photo-1563986768609-322da13575f3?w=800&q=80", caption: "Transaction dashboard" },
+        { url: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80", caption: "Analytics & monitoring" },
+        { url: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800&q=80", caption: "Payment flow UI" },
+      ],
+      videos: [
+        { url: "https://www.youtube.com/embed/dQw4w9WgXcQ", thumbnail: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80", caption: "Platform overview" },
+      ],
+    },
+  },
+  {
+    id: "supplier-po-tracker",
+    title: "Supplier PO Tracker",
+    subtitle: "Live Desktop Supply Chain System",
+    year: "2023–2025",
+    tag: "Live at INQUBE",
+    type: "Desktop / ML",
+    color: "#1f1510",
+    accent: "#ea580c",
+    cover: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=1200&q=80",
+    summary: "A C#/WPF desktop system with ML-driven risk alerts, real-time operational dashboards, and a mobile companion app — live at INQUBE Global.",
+    description: `Built and deployed a supply chain management system currently in production at INQUBE Global. The system replaced a heavily manual procurement process, reducing manual effort by approximately 40%.\n\nFeatures include real-time supplier performance dashboards, ML-driven risk detection for procurement anomalies, inventory intelligence, and a mobile companion app (Xamarin) for order monitoring and push notifications.\n\nPower BI dashboards track KPIs across inventory, fulfillment, and supplier accuracy. Business workflows are automated via Power Automate and Excel VBA.`,
+    role: "Lead Developer",
+    team: ["INQUBE Global"],
+    supervisor: "Mr. Neel Bandara (VP) · Mr. Chathushka Madushan (Sr. SWE)",
+    tech: ["C#", "WPF", "Xamarin", "Python", "Scikit-learn", "Power BI", "Power Automate", "VB.NET"],
+    highlights: [
+      "~40% reduction in manual processing effort",
+      "ML-driven risk detection",
+      "Mobile companion app",
+      "Live in production",
+    ],
+    resources: {
+      images: [
+        { url: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=800&q=80", caption: "Supply chain dashboard" },
+        { url: "https://images.unsplash.com/photo-1553413077-190dd305871c?w=800&q=80", caption: "Inventory tracking view" },
+        { url: "https://images.unsplash.com/photo-1607083206968-13611e3d76db?w=800&q=80", caption: "ML risk alerts panel" },
+      ],
+      videos: [],
+    },
+  },
+  {
+    id: "disaster-management-webapp",
+    title: "Disaster Management Platform",
+    subtitle: "AI-Powered Community Web App",
+    year: "2025",
+    tag: "Full Stack",
+    type: "AI / Web",
+    color: "#1a1410",
+    accent: "#fdba74",
+    cover: "https://images.unsplash.com/photo-1532996122720-e3c354a0b15b?w=1200&q=80",
+    summary: "Community-facing disaster management platform with predictive analytics, funding coordination, and AI-driven alerts.",
+    description: `A full-stack web platform for community disaster response coordination. Users can report incidents, coordinate aid, manage funding, and receive predictive alerts powered by ML models.\n\nBuilt on the MERN stack with TensorFlow-powered prediction endpoints served via Flask. Stripe integration handles donation and funding flows. The admin dashboard provides reporting and oversight of all active incidents.`,
+    role: "Full Stack Developer",
+    team: ["SLIIT Group Project"],
+    supervisor: null,
+    tech: ["MongoDB", "Express.js", "React.js", "Node.js", "Python", "TensorFlow", "Flask", "Stripe"],
+    highlights: [
+      "Predictive disaster analytics",
+      "Community coordination features",
+      "Stripe payment integration",
+      "Admin reporting dashboard",
+    ],
+    resources: {
+      images: [
+        { url: "https://images.unsplash.com/photo-1532996122720-e3c354a0b15b?w=800&q=80", caption: "Community alert map" },
+        { url: "https://images.unsplash.com/photo-1466611653911-950815379187?w=800&q=80", caption: "Incident reporting flow" },
+        { url: "https://images.unsplash.com/photo-1573164713714-d95e436058b6?w=800&q=80", caption: "Admin analytics dashboard" },
+      ],
+      videos: [
+        { url: "https://www.youtube.com/embed/dQw4w9WgXcQ", thumbnail: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&q=80", caption: "Platform demo" },
+      ],
+    },
+  },
+];
+
+export const skills = {
+  Languages: ["Python", "JavaScript", "TypeScript", "Java", "C#", "SQL"],
+  Frontend: ["React.js", "Next.js", "Tailwind CSS", "WPF", "Xamarin"],
+  Backend: ["Node.js", "Express.js", "Flask", "Spring Boot", "GraphQL"],
+  Databases: ["MongoDB", "MySQL", "SQLite", "Firebase"],
+  "AI & ML": ["TensorFlow", "PyTorch", "Scikit-learn", "Pandas", "NumPy"],
+  "DevOps & Cloud": ["Docker", "GitLab CI/CD", "GitHub Actions", "GCP"],
+};
+
+export const experience = [
+  {
+    role: "Full Stack Developer Intern",
+    company: "Advantage Group Australia",
+    period: "2026 – Present",
+    location: "Remote · Australia",
+    highlights: [
+      "Building BillyPay payment platform with Keycloak RBAC and real-time monitoring",
+      "Leading frontend development with Next.js, TypeScript, and Tailwind CSS",
+      "Managing GitLab CI/CD pipelines and Docker deployments to production",
+    ],
+  },
+  {
+    role: "Full Stack Developer (Part-time)",
+    company: "WEB MINDS",
+    period: "2025 – 2026",
+    location: "Sri Lanka",
+    highlights: [
+      "Developed client-facing web applications using React and Node.js",
+      "Integrated third-party APIs and payment gateways",
+      "Collaborated on UI/UX design and responsive layouts",
+    ],
+  },
+  {
+    role: "Supply Chain Data Analyst",
+    company: "INQUBE Global",
+    period: "2022 – 2025",
+    location: "Sri Lanka",
+    highlights: [
+      "Built and deployed Supplier PO Tracker — live in production",
+      "Reduced manual procurement effort by ~40% with ML-driven automation",
+      "Created Power BI dashboards and mobile companion app (Xamarin)",
+    ],
+  },
+];
+
+export const certifications = [
+  {
+    title: "Google Cloud Professional Developer",
+    issuer: "Google Cloud",
+    date: "2025",
+    highlights: [
+      "Cloud-native application design and deployment on GCP",
+      "Kubernetes, Cloud Run, and serverless architecture",
+    ],
+    credentialId: "GCP-PD-2025",
+  },
+  {
+    title: "AWS Cloud Practitioner",
+    issuer: "Amazon Web Services",
+    date: "2024",
+    highlights: [
+      "Foundational cloud concepts and AWS core services",
+      "Security, billing, and architecture best practices",
+    ],
+    credentialId: "AWS-CP-2024",
+  },
+  {
+    title: "Meta Front-End Developer",
+    issuer: "Meta · Coursera",
+    date: "2024",
+    highlights: [
+      "React, JavaScript ES6+, and responsive UI development",
+      "Version control, testing, and deployment workflows",
+    ],
+  },
+];
+
+export const achievements = [
+  {
+    title: "Research Paper Published — ICTICM 2026",
+    organization: "Smart Camp Box · SLIIT",
+    date: "2026",
+    highlights: [
+      "IoT–AI disaster relief framework accepted at international conference",
+      "Lead developer on Sri Lanka's first unified flood intelligence API",
+    ],
+  },
+  {
+    title: "Dean's List — Academic Excellence",
+    organization: "SLIIT Faculty of Computing",
+    date: "2024",
+    highlights: [
+      "Recognised for outstanding academic performance",
+      "Maintained while working full-time in industry roles",
+    ],
+  },
+  {
+    title: "40% Process Efficiency Gain",
+    organization: "INQUBE Global",
+    date: "2023",
+    highlights: [
+      "Supplier PO Tracker reduced manual procurement effort by ~40%",
+      "System deployed live and adopted across operations team",
+    ],
+  },
+];
+
+export const nav = [
+  { label: "Work", href: "/#work" },
+  { label: "About", href: "/#about" },
+  { label: "Experience", href: "/#experience" },
+  { label: "Awards", href: "/#certifications" },
+  { label: "Contact", href: "/#contact" },
+];
