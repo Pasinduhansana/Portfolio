@@ -41,7 +41,7 @@ export const projects = [
     type: "Research / Full Stack",
     color: "#2a1810",
     accent: "#f97316",
-    cover: Campbox_camp,
+    cover: Campbox_dashboard,
     summary: "An integrated IoT–AI framework for managing disaster relief camps in Sri Lanka, published at ICTICM 2026.",
     description: `Smart Camp Box is Sri Lanka's first unified disaster relief camp management platform, integrating three intelligent subsystems into a single deployable solution for relief coordinators.\n\nThe system includes real-time flood and landslide risk monitoring using GPS elevation analysis, river gauge data, and watershed modelling. PAGES (Psycho-Attentional Gated Educational System) provides adaptive education support for children displaced in camps. SAAMP (Semantic-Aware Adaptive Message Prioritization) intelligently routes and prioritises MQTT messages under constrained network conditions.\n\nWe also developed Sri Lanka's first unified flood intelligence API — a single endpoint combining multiple live data sources for localised flood forecasting.`,
     role: "Lead Developer & Researcher",
