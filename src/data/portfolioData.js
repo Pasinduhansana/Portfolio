@@ -199,37 +199,6 @@ export const experience = [
   },
 ];
 
-export const certifications = [
-  {
-    title: "Google Cloud Professional Developer",
-    issuer: "Google Cloud",
-    date: "2025",
-    highlights: [
-      "Cloud-native application design and deployment on GCP",
-      "Kubernetes, Cloud Run, and serverless architecture",
-    ],
-    credentialId: "GCP-PD-2025",
-  },
-  {
-    title: "AWS Cloud Practitioner",
-    issuer: "Amazon Web Services",
-    date: "2024",
-    highlights: [
-      "Foundational cloud concepts and AWS core services",
-      "Security, billing, and architecture best practices",
-    ],
-    credentialId: "AWS-CP-2024",
-  },
-  {
-    title: "Meta Front-End Developer",
-    issuer: "Meta · Coursera",
-    date: "2024",
-    highlights: [
-      "React, JavaScript ES6+, and responsive UI development",
-      "Version control, testing, and deployment workflows",
-    ],
-  },
-];
 
 export const achievements = [
   {
@@ -242,15 +211,6 @@ export const achievements = [
     ],
   },
   {
-    title: "Dean's List — Academic Excellence",
-    organization: "SLIIT Faculty of Computing",
-    date: "2024",
-    highlights: [
-      "Recognised for outstanding academic performance",
-      "Maintained while working full-time in industry roles",
-    ],
-  },
-  {
     title: "40% Process Efficiency Gain",
     organization: "INQUBE Global",
     date: "2023",
@@ -259,12 +219,43 @@ export const achievements = [
       "System deployed live and adopted across operations team",
     ],
   },
+    {
+    title: "Microsoft Azure AI Engineer Associate (AI-102)",
+    issuer: "Microsoft",
+    date: "2026",
+    highlights: [
+      "Designed and implemented Azure AI solutions using Azure AI services",
+      "Built, deployed, and managed generative AI and machine learning applications",
+    ],
+    credentialId: "AI-102-2026",
+  },
+    {
+    title: "Google Cloud Professional Machine Learning Engineer",
+    issuer: "Google Cloud",
+    date: "2026",
+    highlights: [
+      "Designed, deployed, and optimized machine learning models on Google Cloud",
+      "Managed end-to-end ML workflows, monitoring, and production deployment",
+    ],
+    credentialId: "GCP-PMLE-2026",
+  },
+  {
+    title: "REST APIs Essential Training",
+    issuer: "LinkedIn Learning",
+    date: "2026",
+    highlights: [
+      "Learned REST API design principles, HTTP methods, and status codes",
+      "Worked with API requests, authentication, and best practices for integration",
+    ],
+    credentialId: "LL-RESTAPI-2026",
+  },
+
 ];
 
 export const nav = [
   { label: "Work", href: "/#work" },
   { label: "About", href: "/#about" },
   { label: "Experience", href: "/#experience" },
-  { label: "Awards", href: "/#certifications" },
+  { label: "Awards", href: "/#s" },
   { label: "Contact", href: "/#contact" },
 ];
