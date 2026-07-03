@@ -1,6 +1,17 @@
 // ============================================================
 //  PORTFOLIO DATA — edit everything here, nowhere else
 // ============================================================
+import SmartCampBoxVideo from "../assets/videos/SmartCampBox-Intro.mp4";
+import Campbox_thumbnail from "../assets/images/camp-box/Thumbnail.webp";
+import Campbox_dashboard from "../assets/images/camp-box/dashboard1.webp";
+import Campbox_idea from "../assets/images/camp-box/idea.webp";
+import Campbox_proof from "../assets/images/camp-box/proof.webp";
+import Campbox_proof1 from "../assets/images/camp-box/proof1.webp";
+import Campbox_mqtt from "../assets/images/camp-box/mqtt1.webp";
+import Campbox_camp from "../assets/images/camp-box/camp.webp";
+import Campbox_child from "../assets/images/camp-box/child.webp";
+import Campbox_child1 from "../assets/images/camp-box/child1.webp";
+import Campbox_api from "../assets/images/camp-box/api.webp";
 
 export const personal = {
   name: "Pasindu Hansana",
@@ -30,13 +41,13 @@ export const projects = [
     type: "Research / Full Stack",
     color: "#2a1810",
     accent: "#f97316",
-    cover: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=1200&q=80",
+    cover: Campbox_camp,
     summary: "An integrated IoT–AI framework for managing disaster relief camps in Sri Lanka, published at ICTICM 2026.",
     description: `Smart Camp Box is Sri Lanka's first unified disaster relief camp management platform, integrating three intelligent subsystems into a single deployable solution for relief coordinators.\n\nThe system includes real-time flood and landslide risk monitoring using GPS elevation analysis, river gauge data, and watershed modelling. PAGES (Psycho-Attentional Gated Educational System) provides adaptive education support for children displaced in camps. SAAMP (Semantic-Aware Adaptive Message Prioritization) intelligently routes and prioritises MQTT messages under constrained network conditions.\n\nWe also developed Sri Lanka's first unified flood intelligence API — a single endpoint combining multiple live data sources for localised flood forecasting.`,
     role: "Lead Developer & Researcher",
     team: ["Kashmira S S", "Hansana G P", "Deerasinghe A D S N S"],
     supervisor: "Prof. Anuradha Jayakody & Ms. Shashika Lokuliyana",
-    tech: ["MERN Stack", "Python", "TensorFlow", "IoT", "MQTT", "REST APIs", "Tailwind CSS"],
+    tech: ["MERN Stack", "Python", "TensorFlow","Arduino", "IoT", "MQTT", "REST APIs", "Tailwind CSS"],
     highlights: [
       "Published at ICTICM 2026",
       "3 intelligent subsystems in one platform",
@@ -45,14 +56,16 @@ export const projects = [
     ],
     resources: {
       images: [
-        { url: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=800&q=80", caption: "IoT sensor network architecture" },
-        { url: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&q=80", caption: "Real-time data dashboard" },
-        { url: "https://images.unsplash.com/photo-1504639725590-34d0984388bd?w=800&q=80", caption: "Flood intelligence API integration" },
-        { url: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&q=80", caption: "Camp management interface" },
+        { url: Campbox_dashboard, caption: "Real-time data dashboard" },
+        { url: Campbox_camp, caption: "Camp management interface" },
+        { url: Campbox_mqtt, caption: "MQTT message routing" },
+        { url: Campbox_idea, caption: "Key Concept architecture" },
+        { url: Campbox_proof, caption: "Trained ML Models Insights" },
+        { url: Campbox_api, caption: "Flood intelligence API integration - First Unified API in Sri Lanka" },
+        { url: Campbox_child1, caption: "Child education support - Focus Training" },
+        { url: Campbox_child, caption: "Child education support - Cognitive Learning" },
       ],
-      videos: [
-        { url: "https://www.youtube.com/embed/dQw4w9WgXcQ", thumbnail: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=800&q=80", caption: "System demo walkthrough" },
-      ],
+      videos: [{ url: SmartCampBoxVideo, thumbnail: Campbox_thumbnail, caption: "GPS Fetching using IOT and Disaster Dashboard walkthrough" }],
     },
   },
   {
@@ -84,7 +97,11 @@ export const projects = [
         { url: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800&q=80", caption: "Payment flow UI" },
       ],
       videos: [
-        { url: "https://www.youtube.com/embed/dQw4w9WgXcQ", thumbnail: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80", caption: "Platform overview" },
+        {
+          url: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+          thumbnail: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80",
+          caption: "Platform overview",
+        },
       ],
     },
   },
@@ -98,18 +115,14 @@ export const projects = [
     color: "#1f1510",
     accent: "#ea580c",
     cover: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=1200&q=80",
-    summary: "A C#/WPF desktop system with ML-driven risk alerts, real-time operational dashboards, and a mobile companion app — live at INQUBE Global.",
+    summary:
+      "A C#/WPF desktop system with ML-driven risk alerts, real-time operational dashboards, and a mobile companion app — live at INQUBE Global.",
     description: `Built and deployed a supply chain management system currently in production at INQUBE Global. The system replaced a heavily manual procurement process, reducing manual effort by approximately 40%.\n\nFeatures include real-time supplier performance dashboards, ML-driven risk detection for procurement anomalies, inventory intelligence, and a mobile companion app (Xamarin) for order monitoring and push notifications.\n\nPower BI dashboards track KPIs across inventory, fulfillment, and supplier accuracy. Business workflows are automated via Power Automate and Excel VBA.`,
     role: "Lead Developer",
     team: ["INQUBE Global"],
     supervisor: "Mr. Neel Bandara (VP) · Mr. Chathushka Madushan (Sr. SWE)",
     tech: ["C#", "WPF", "Xamarin", "Python", "Scikit-learn", "Power BI", "Power Automate", "VB.NET"],
-    highlights: [
-      "~40% reduction in manual processing effort",
-      "ML-driven risk detection",
-      "Mobile companion app",
-      "Live in production",
-    ],
+    highlights: ["~40% reduction in manual processing effort", "ML-driven risk detection", "Mobile companion app", "Live in production"],
     resources: {
       images: [
         { url: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=800&q=80", caption: "Supply chain dashboard" },
@@ -135,12 +148,7 @@ export const projects = [
     team: ["SLIIT Group Project"],
     supervisor: null,
     tech: ["MongoDB", "Express.js", "React.js", "Node.js", "Python", "TensorFlow", "Flask", "Stripe"],
-    highlights: [
-      "Predictive disaster analytics",
-      "Community coordination features",
-      "Stripe payment integration",
-      "Admin reporting dashboard",
-    ],
+    highlights: ["Predictive disaster analytics", "Community coordination features", "Stripe payment integration", "Admin reporting dashboard"],
     resources: {
       images: [
         { url: "https://images.unsplash.com/photo-1532996122720-e3c354a0b15b?w=800&q=80", caption: "Community alert map" },
@@ -148,7 +156,11 @@ export const projects = [
         { url: "https://images.unsplash.com/photo-1573164713714-d95e436058b6?w=800&q=80", caption: "Admin analytics dashboard" },
       ],
       videos: [
-        { url: "https://www.youtube.com/embed/dQw4w9WgXcQ", thumbnail: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&q=80", caption: "Platform demo" },
+        {
+          url: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+          thumbnail: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&q=80",
+          caption: "Platform demo",
+        },
       ],
     },
   },
@@ -200,38 +212,38 @@ export const experience = [
 ];
 
 export const certifications = [
-[
-  {
-    title: "Microsoft Azure AI Engineer Associate (AI-102)",
-    issuer: "Microsoft",
-    date: "2026",
-    highlights: [
-      "Designed and implemented Azure AI solutions using Azure AI services",
-      "Built, deployed, and managed generative AI and machine learning applications",
-    ],
-    credentialId: "AI-102-2026",
-  },
-  {
-    title: "Google Cloud Professional Machine Learning Engineer",
-    issuer: "Google Cloud",
-    date: "2026",
-    highlights: [
-      "Designed, deployed, and optimized machine learning models on Google Cloud",
-      "Managed end-to-end ML workflows, monitoring, and production deployment",
-    ],
-    credentialId: "GCP-PMLE-2026",
-  },
-  {
-    title: "REST APIs Essential Training",
-    issuer: "LinkedIn Learning",
-    date: "2026",
-    highlights: [
-      "Learned REST API design principles, HTTP methods, and status codes",
-      "Worked with API requests, authentication, and best practices for integration",
-    ],
-    credentialId: "LL-RESTAPI-2026",
-  },
-]
+  [
+    {
+      title: "Microsoft Azure AI Engineer Associate (AI-102)",
+      issuer: "Microsoft",
+      date: "2026",
+      highlights: [
+        "Designed and implemented Azure AI solutions using Azure AI services",
+        "Built, deployed, and managed generative AI and machine learning applications",
+      ],
+      credentialId: "AI-102-2026",
+    },
+    {
+      title: "Google Cloud Professional Machine Learning Engineer",
+      issuer: "Google Cloud",
+      date: "2026",
+      highlights: [
+        "Designed, deployed, and optimized machine learning models on Google Cloud",
+        "Managed end-to-end ML workflows, monitoring, and production deployment",
+      ],
+      credentialId: "GCP-PMLE-2026",
+    },
+    {
+      title: "REST APIs Essential Training",
+      issuer: "LinkedIn Learning",
+      date: "2026",
+      highlights: [
+        "Learned REST API design principles, HTTP methods, and status codes",
+        "Worked with API requests, authentication, and best practices for integration",
+      ],
+      credentialId: "LL-RESTAPI-2026",
+    },
+  ],
 ];
 
 export const achievements = [
@@ -248,12 +260,9 @@ export const achievements = [
     title: "40% Process Efficiency Gain",
     organization: "INQUBE Global",
     date: "2023",
-    highlights: [
-      "Supplier PO Tracker reduced manual procurement effort by ~40%",
-      "System deployed live and adopted across operations team",
-    ],
+    highlights: ["Supplier PO Tracker reduced manual procurement effort by ~40%", "System deployed live and adopted across operations team"],
   },
-    {
+  {
     title: "Microsoft Azure AI Engineer Associate (AI-102)",
     issuer: "Microsoft",
     date: "2026",
@@ -263,7 +272,7 @@ export const achievements = [
     ],
     credentialId: "AI-102-2026",
   },
-    {
+  {
     title: "Google Cloud Professional Machine Learning Engineer",
     issuer: "Google Cloud",
     date: "2026",
@@ -283,7 +292,6 @@ export const achievements = [
     ],
     credentialId: "LL-RESTAPI-2026",
   },
-
 ];
 
 export const nav = [
