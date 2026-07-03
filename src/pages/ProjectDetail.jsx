@@ -97,23 +97,13 @@ export default function ProjectDetail() {
 
       <div className="proj-hero">
         <div ref={heroBgRef} className="proj-hero-bg parallax-layer">
-          <img src={proj.cover} alt="" style={{ width: "100%", height: "100%", objectFit: "cover", opacity: 0.35 }} />
+          <img src={proj.cover} alt="" style={{ width: "100%", height: "100%", objectFit: "cover", opacity: 1 }} />
           <div style={{ position: "absolute", inset: 0, background: `linear-gradient(160deg, ${proj.color}ee 0%, var(--bg) 78%)` }} />
           <div style={{ position: "absolute", inset: 0, backgroundImage: "radial-gradient(rgba(255,255,255,0.03) 1px, transparent 1px)", backgroundSize: "28px 28px" }} />
           <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, height: 180, background: "linear-gradient(transparent, var(--bg))" }} />
         </div>
 
         <div ref={heroContentRef} className="proj-hero-content">
-          <Button
-            variant="secondary"
-            size="sm"
-            onClick={() => navigate(-1)}
-            icon={<ArrowLeftIcon size={13} />}
-            style={{ marginBottom: 32, background: "rgba(255,255,255,0.07)", borderColor: "rgba(255,255,255,0.12)", color: "#fff" }}
-          >
-            Back
-          </Button>
-
           <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 16, flexWrap: "wrap" }}>
             <span style={{ fontSize: 10, fontWeight: 600, padding: "4px 12px", borderRadius: 8, background: `${proj.accent}22`, color: proj.accent, letterSpacing: "0.06em" }}>{proj.tag}</span>
             <span style={{ fontSize: 12, color: "rgba(255,255,255,0.45)" }}>{proj.type}</span>
@@ -133,7 +123,7 @@ export default function ProjectDetail() {
         </div>
       </div>
 
-      <div ref={revealRef} className="proj-body">
+      <div ref={revealRef} className="proj-body ">
         <div className="proj-grid">
           <div>
             <p className="reveal section-label">Overview</p>

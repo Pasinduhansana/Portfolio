@@ -79,7 +79,7 @@ export default function AnimatedTimeline({
                 />
                 <defs>
                   <linearGradient id={`${id}-tailGrad`} x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="var(--accent)" stopOpacity="0.9" />
+                    <stop offset="20%" stopColor="var(--accent)" stopOpacity="1" />
                     <stop offset="100%" stopColor="var(--accent)" stopOpacity="0" />
                   </linearGradient>
                 </defs>

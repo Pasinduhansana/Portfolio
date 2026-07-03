@@ -199,6 +199,40 @@ export const experience = [
   },
 ];
 
+export const certifications = [
+[
+  {
+    title: "Microsoft Azure AI Engineer Associate (AI-102)",
+    issuer: "Microsoft",
+    date: "2026",
+    highlights: [
+      "Designed and implemented Azure AI solutions using Azure AI services",
+      "Built, deployed, and managed generative AI and machine learning applications",
+    ],
+    credentialId: "AI-102-2026",
+  },
+  {
+    title: "Google Cloud Professional Machine Learning Engineer",
+    issuer: "Google Cloud",
+    date: "2026",
+    highlights: [
+      "Designed, deployed, and optimized machine learning models on Google Cloud",
+      "Managed end-to-end ML workflows, monitoring, and production deployment",
+    ],
+    credentialId: "GCP-PMLE-2026",
+  },
+  {
+    title: "REST APIs Essential Training",
+    issuer: "LinkedIn Learning",
+    date: "2026",
+    highlights: [
+      "Learned REST API design principles, HTTP methods, and status codes",
+      "Worked with API requests, authentication, and best practices for integration",
+    ],
+    credentialId: "LL-RESTAPI-2026",
+  },
+]
+];
 
 export const achievements = [
   {
@@ -256,6 +290,6 @@ export const nav = [
   { label: "Work", href: "/#work" },
   { label: "About", href: "/#about" },
   { label: "Experience", href: "/#experience" },
-  { label: "Awards", href: "/#s" },
+  { label: "Awards", href: "/#certifications" },
   { label: "Contact", href: "/#contact" },
 ];

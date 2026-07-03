@@ -385,7 +385,7 @@
   border-radius: 16px;
   background: var(--surface);
   transition: transform 0.35s ease, box-shadow 0.35s ease, opacity 0.35s ease;
-  opacity: 0.55;
+  opacity: 0.95;
 }
 .timeline-row.active .timeline-card {
   opacity: 1;
@@ -608,7 +608,7 @@
 }
 .proj-stat-label { font-size: 10px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 4px; }
 .proj-stat-value { font-size: 14px; font-weight: 600; color: rgba(255,255,255,0.85); }
-.proj-body { max-width: 1280px; margin: 0 auto; padding: 72px 24px 120px; }
+.proj-body { max-width: 1280px; margin: 0 auto; padding: 20px 24px 120px; }
 .proj-grid { display: grid; grid-template-columns: 1fr 300px; gap: 56px; align-items: start; }
 .proj-sidebar { position: sticky; top: 88px; display: flex; flex-direction: column; gap: 14px; }
 .proj-meta-card {
