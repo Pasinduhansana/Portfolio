@@ -39,7 +39,7 @@ export default function Navbar() {
 
   useEffect(() => setOpen(false), [location.pathname]);
 
-  const linkHref = (href) => (isHome ? href : `/${href}`);
+  const linkHref = (href) => href;
 
   return (
     <header className={`navbar ${scrolled ? "scrolled" : ""}`}>
@@ -67,7 +67,7 @@ export default function Navbar() {
           </Button>
 
           <Button href={linkHref("/#contact")} size="sm" className="hidden-mobile">
-            Hire me
+            Contact
           </Button>
 
           <Button variant="icon" onClick={() => setOpen(!open)} className="show-mobile" aria-label="Menu">
@@ -85,7 +85,7 @@ export default function Navbar() {
           ))}
           <div style={{ marginTop: 10, padding: "0 14px" }}>
             <Button href={linkHref("/#contact")} className="btn-full">
-              Hire me
+              Contact
             </Button>
           </div>
         </div>

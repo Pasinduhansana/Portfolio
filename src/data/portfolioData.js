@@ -15,20 +15,27 @@ import Campbox_api from "../assets/images/camp-box/api.webp";
 
 export const personal = {
   name: "Pasindu Hansana",
-  role: "Software Engineer",
-  tagline: "I build intelligent software — from scalable APIs to ML systems — that ships to production.",
+  role: "Full Stack Software Engineer",
+  tagline: "I design and build production-grade systems — from FinTech payment platforms processing real transactions at Advantage Group Australia, to AI-powered IoT frameworks published in international research.",
+  headline: "Engineering production systems that matter.",
   location: "Sri Lanka",
   email: "gallagepasinduhansana@gmail.com",
   github: "https://github.com/pasindu-hansana",
   linkedin: "https://linkedin.com/in/pasindu-hansana",
   portfolio: "#",
   availableForWork: true,
+  stats: [
+    { value: "3+", label: "Years of Industry Experience" },
+    { value: "4", label: "Production Systems" },
+    { value: "FinTech", label: "Payments & Auth" },
+    { value: "AI/ML", label: "Research Published" },
+  ],
 };
 
 export const about = {
   headline: "Engineering is craft. I treat it that way.",
-  bio: "Final-year IT student at SLIIT with three years of industry experience across FinTech, supply chain, and AI research. I've taken products from whiteboard to production — building the backend, the frontend, the pipelines, and occasionally the ML models powering it all.",
-  bio2: "My research on an IoT–AI disaster management framework was accepted and published at ICTICM 2026. Outside of work, I'm obsessed with systems that are both reliable and elegant.",
+  bio: "Full Stack Software Engineer with three years of industry experience across FinTech, supply chain, and AI research. I've taken products from whiteboard to production — architecting backend services, designing frontend systems, building CI/CD pipelines, and deploying ML models powering it all.",
+  bio2: "My research on an IoT–AI disaster management framework — Smart Camp Box — was published at ICTICM 2026. I focus on building systems that are reliable, observable, and built to scale.",
 };
 
 export const projects = [
@@ -42,7 +49,7 @@ export const projects = [
     color: "#2a1810",
     accent: "#f97316",
     cover: Campbox_dashboard,
-    summary: "An integrated IoT–AI framework for managing disaster relief camps in Sri Lanka, published at ICTICM 2026.",
+    summary: "Designed and developed an integrated IoT–AI disaster relief framework for Sri Lanka, published at ICTICM 2026 — combining real-time sensor networks, ML-based risk prediction, and intelligent message routing into a single deployable platform.",
     description: `Smart Camp Box is Sri Lanka's first unified disaster relief camp management platform, integrating three intelligent subsystems into a single deployable solution for relief coordinators.\n\nThe system includes real-time flood and landslide risk monitoring using GPS elevation analysis, river gauge data, and watershed modelling. PAGES (Psycho-Attentional Gated Educational System) provides adaptive education support for children displaced in camps. SAAMP (Semantic-Aware Adaptive Message Prioritization) intelligently routes and prioritises MQTT messages under constrained network conditions.\n\nWe also developed Sri Lanka's first unified flood intelligence API — a single endpoint combining multiple live data sources for localised flood forecasting.`,
     role: "Lead Developer & Researcher",
     team: ["Kashmira S S", "Hansana G P", "Deerasinghe A D S N S"],
@@ -78,8 +85,8 @@ export const projects = [
     color: "#1a1810",
     accent: "#fb923c",
     cover: "https://images.unsplash.com/photo-1563986768609-322da13575f3?w=1200&q=80",
-    summary: "A full-stack payment platform with Monoova integration, Keycloak RBAC auth, real-time monitoring, and automated reconciliation.",
-    description: `BillyPay is a production payment platform built for Advantage Group Australia. I led development from system design through to production deployment.\n\nThe backend is built on Node.js and Express.js with MongoDB, exposing RESTful APIs for payment processing, transaction management, and reconciliation. Authentication is handled via Keycloak with role-based access control.\n\nThe frontend (Next.js + TypeScript + Tailwind CSS) features real-time transaction dashboards, anomaly highlighting, and a clean audit trail UI. The full CI/CD pipeline runs on GitLab with Docker containerisation and deployment to company-hosted production servers.`,
+    summary: "Architected and deployed a production payment platform for Advantage Group Australia with Monoova integration, Keycloak RBAC authentication, real-time transaction monitoring, and automated reconciliation workflows.",
+    description: `BillyPay is a production payment platform built for Advantage Group Australia. I led the full development lifecycle from system architecture design through to production deployment.\n\nThe backend is built on Node.js and Express.js with MongoDB, exposing RESTful APIs for payment processing, transaction management, and reconciliation. Authentication is handled via Keycloak with role-based access control — ensuring PCI-compliant access segregation.\n\nThe frontend (Next.js + TypeScript + Tailwind CSS) features real-time transaction dashboards with anomaly highlighting, audit trail visualization, and responsive UI architecture. The full CI/CD pipeline runs on GitLab with Docker containerisation and automated deployment to company-hosted production servers.`,
     role: "Full Stack Developer (Intern)",
     team: ["Advantage Group Australia"],
     supervisor: null,
@@ -116,8 +123,8 @@ export const projects = [
     accent: "#ea580c",
     cover: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=1200&q=80",
     summary:
-      "A C#/WPF desktop system with ML-driven risk alerts, real-time operational dashboards, and a mobile companion app — live at INQUBE Global.",
-    description: `Built and deployed a supply chain management system currently in production at INQUBE Global. The system replaced a heavily manual procurement process, reducing manual effort by approximately 40%.\n\nFeatures include real-time supplier performance dashboards, ML-driven risk detection for procurement anomalies, inventory intelligence, and a mobile companion app (Xamarin) for order monitoring and push notifications.\n\nPower BI dashboards track KPIs across inventory, fulfillment, and supplier accuracy. Business workflows are automated via Power Automate and Excel VBA.`,
+      "Designed and deployed a production supply chain management system for INQUBE Global — featuring ML-driven risk detection, real-time operational dashboards, automated workflows, and a Xamarin mobile companion app, reducing manual procurement effort by ~40%.",
+    description: `Built and deployed a supply chain management system currently in production at INQUBE Global. The system replaced a heavily manual procurement process, reducing manual effort by approximately 40% through intelligent automation.\n\nThe architecture includes real-time supplier performance dashboards, ML-driven risk detection for procurement anomalies using Scikit-learn, inventory intelligence with trend analysis, and a Xamarin mobile companion app for order monitoring with push notifications.\n\nPower BI dashboards track KPIs across inventory turnover, fulfillment rates, and supplier accuracy. Business workflows are automated via Power Automate and Excel VBA integration, creating end-to-end process automation.`,
     role: "Lead Developer",
     team: ["INQUBE Global"],
     supervisor: "Mr. Neel Bandara (VP) · Mr. Chathushka Madushan (Sr. SWE)",
@@ -142,8 +149,8 @@ export const projects = [
     color: "#1a1410",
     accent: "#fdba74",
     cover: "https://images.unsplash.com/photo-1532996122720-e3c354a0b15b?w=1200&q=80",
-    summary: "Community-facing disaster management platform with predictive analytics, funding coordination, and AI-driven alerts.",
-    description: `A full-stack web platform for community disaster response coordination. Users can report incidents, coordinate aid, manage funding, and receive predictive alerts powered by ML models.\n\nBuilt on the MERN stack with TensorFlow-powered prediction endpoints served via Flask. Stripe integration handles donation and funding flows. The admin dashboard provides reporting and oversight of all active incidents.`,
+    summary: "Built a full-stack community disaster response platform with TensorFlow-powered predictive analytics, real-time incident coordination, and Stripe-integrated funding workflows.",
+    description: `A full-stack web platform for community disaster response coordination. Users can report incidents, coordinate aid, manage funding, and receive predictive alerts powered by ML models.\n\nArchitected on the MERN stack with a separate Python/Flask microservice serving TensorFlow-powered prediction endpoints. Stripe integration handles secure donation and funding flows. The admin dashboard provides real-time reporting and oversight of all active incidents with data visualization.`,
     role: "Full Stack Developer",
     team: ["SLIIT Group Project"],
     supervisor: null,
@@ -182,9 +189,9 @@ export const experience = [
     period: "2026 – Present",
     location: "Remote · Australia",
     highlights: [
-      "Building BillyPay payment platform with Keycloak RBAC and real-time monitoring",
-      "Leading frontend development with Next.js, TypeScript, and Tailwind CSS",
-      "Managing GitLab CI/CD pipelines and Docker deployments to production",
+      "Architected and built BillyPay payment platform with Keycloak RBAC and real-time transaction monitoring",
+      "Designed responsive frontend architecture using Next.js, TypeScript, and Tailwind CSS",
+      "Implemented GitLab CI/CD pipelines and Docker containerization for production deployments",
     ],
   },
   {
@@ -193,9 +200,9 @@ export const experience = [
     period: "2025 – 2026",
     location: "Sri Lanka",
     highlights: [
-      "Developed client-facing web applications using React and Node.js",
-      "Integrated third-party APIs and payment gateways",
-      "Collaborated on UI/UX design and responsive layouts",
+      "Developed and deployed client-facing web applications using React and Node.js",
+      "Integrated third-party payment gateways and RESTful APIs",
+      "Collaborated on system architecture and responsive UI design",
     ],
   },
   {
@@ -204,9 +211,9 @@ export const experience = [
     period: "2022 – 2025",
     location: "Sri Lanka",
     highlights: [
-      "Built and deployed Supplier PO Tracker — live in production",
-      "Reduced manual procurement effort by ~40% with ML-driven automation",
-      "Created Power BI dashboards and mobile companion app (Xamarin)",
+      "Designed and deployed Supplier PO Tracker — live in production at INQUBE Global",
+      "Reduced manual procurement effort by ~40% with ML-driven risk detection automation",
+      "Built Power BI dashboards, Xamarin mobile companion app, and Power Automate workflows",
     ],
   },
 ];
@@ -298,6 +305,6 @@ export const nav = [
   { label: "Work", href: "/#work" },
   { label: "About", href: "/#about" },
   { label: "Experience", href: "/#experience" },
-  { label: "Awards", href: "/#certifications" },
+  { label: "Achievements", href: "/#certifications" },
   { label: "Contact", href: "/#contact" },
 ];
