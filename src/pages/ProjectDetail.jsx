@@ -178,7 +178,7 @@ export default function ProjectDetail() {
               </div>
             </div>
 
-            <Button onClick={() => navigate("/#work")} variant="secondary" className="btn-full" icon={<ExternalIcon size={13} />}>
+            <Button onClick={() => navigate("/projects")} variant="secondary" className="btn-full" icon={<ExternalIcon size={13} />}>
               View all projects
             </Button>
           </div>

@@ -2,17 +2,19 @@ import { useNavigate } from "react-router-dom";
 import { projects } from "../data/portfolioData";
 import { useReveal } from "../hooks/useReveal";
 import { ArrowRightIcon } from "../components/Icons";
+import Button from "../components/Button";
 
 export default function Work() {
   const navigate = useNavigate();
   const ref = useReveal();
 
-  const layout = [
-    { span: "project-card-featured", idx: 0 },
-    { span: "project-card-regular", idx: 1 },
-    { span: "project-card-half", idx: 2 },
-    { span: "project-card-half", idx: 3 },
-  ];
+  const featured = projects.filter((p) => p.featured);
+
+  const spanCycle = ["project-card-featured", "project-card-regular", "project-card-half", "project-card-half"];
+  const layout = featured.map((_, i) => ({
+    span: spanCycle[i % spanCycle.length],
+    idx: i,
+  }));
 
   return (
     <section id="work" className="work-section" ref={ref}>
@@ -44,7 +46,7 @@ export default function Work() {
 
         <div className="project-grid">
           {layout.map(({ span, idx }, i) => {
-            const proj = projects[idx];
+            const proj = featured[idx];
             if (!proj) return null;
             return (
               <article
@@ -80,6 +82,14 @@ export default function Work() {
             );
           })}
         </div>
+
+        {projects.length > featured.length && (
+          <div className="reveal reveal-delay-3" style={{ textAlign: "center", marginTop: 40 }}>
+            <Button to="/projects" variant="secondary" icon={<ArrowRightIcon size={14} />} iconPosition="right">
+              View All Projects
+            </Button>
+          </div>
+        )}
       </div>
     </section>
   );

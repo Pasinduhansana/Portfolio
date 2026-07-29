@@ -3,6 +3,7 @@ import { ThemeProvider } from "./ThemeContext";
 import Navbar from "./components/Navbar";
 import Home from "./pages/Home";
 import ProjectDetail from "./pages/ProjectDetail";
+import AllProjects from "./pages/AllProjects";
 
 export default function App() {
   return (
@@ -11,6 +12,7 @@ export default function App() {
         <Navbar />
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/projects" element={<AllProjects />} />
           <Route path="/projects/:id" element={<ProjectDetail />} />
         </Routes>
       </div>

@@ -13,6 +13,68 @@ import Campbox_child from "../assets/images/camp-box/child.webp";
 import Campbox_child1 from "../assets/images/camp-box/child1.webp";
 import Campbox_api from "../assets/images/camp-box/api.webp";
 
+import thinethHeroImg from "../assets/images/thineth-villa/Landing.webp";
+import thinethBookingImg from "../assets/images/thineth-villa/booking.webp";
+import thinethContactImg from "../assets/images/thineth-villa/contactus.webp";
+import thinethFeaturesImg from "../assets/images/thineth-villa/features.webp";
+import thinethGalleryImg from "../assets/images/thineth-villa/gallery.webp";
+import thinethGalleryFullImg from "../assets/images/thineth-villa/galleryfull.webp";
+import thinethImg1 from "../assets/images/thineth-villa/img1.webp";
+import thinethImg2 from "../assets/images/thineth-villa/img2.webp";
+import thinethImg4 from "../assets/images/thineth-villa/img4.webp";
+import thinethPackageOpenImg from "../assets/images/thineth-villa/packageopen.webp";
+import thinethPackagesImg from "../assets/images/thineth-villa/packages.webp";
+import thinethTestimonialImg from "../assets/images/thineth-villa/testimonial.webp";
+import thinethmobileImg from "../assets/images/thineth-villa/mobilecover.webp";
+import thinethVideo from "../assets/videos/Thineth_Promo.mp4";
+
+import velmoraHomeImg from "../assets/images/velmora-travels/homepage.webp";
+import velmoraAboutImg from "../assets/images/velmora-travels/AboutUsPage.webp";
+import velmoraFaqImg from "../assets/images/velmora-travels/Faq.webp";
+import velmoraTestimonialImg from "../assets/images/velmora-travels/testimonial.webp";
+import velmoraPackageDetailsImg from "../assets/images/velmora-travels/packageDetails.webp";
+import velmoraPackagesImg from "../assets/images/velmora-travels/packages.webp";
+import velmoraPricesImg from "../assets/images/velmora-travels/prices.webp";
+import velmoraGalleryImg from "../assets/images/velmora-travels/gallery.webp";
+import velmoraOffersImg from "../assets/images/velmora-travels/offers.webp";
+import velmoraToursImg from "../assets/images/velmora-travels/tours.webp";
+import velmoraContactImg from "../assets/images/velmora-travels/Contact_form.webp";
+import velmoraMobileImg from "../assets/images/velmora-travels/mobile.webp";
+import velmoraHomefullImg from "../assets/images/velmora-travels/homepage_fullscreen.webp";
+import velmoraVideo from "../assets/videos/Velmora Travels Intro.mp4";
+
+import buildbitDashboardLight from "../assets/images/buildbit-pos/dashboard_light.webp";
+import buildbitDashboardDark from "../assets/images/buildbit-pos/dashboard_dark.webp";
+import buildbitPos from "../assets/images/buildbit-pos/pos.webp";
+import buildbitMobileLight from "../assets/images/buildbit-pos/mobile_light.webp";
+import buildbitMobileDark from "../assets/images/buildbit-pos/mobile_dark.webp";
+import buildbitCustomers from "../assets/images/buildbit-pos/customers.webp";
+import buildbitSuppliers from "../assets/images/buildbit-pos/suppliers.webp";
+import buildbitInventory from "../assets/images/buildbit-pos/inventory.webp";
+import buildbitInvoices from "../assets/images/buildbit-pos/invoices.webp";
+import buildbitPurchases from "../assets/images/buildbit-pos/purchases.webp";
+import buildbitSalesHistory from "../assets/images/buildbit-pos/sales_history.webp";
+import buildbitExpenses from "../assets/images/buildbit-pos/expenses.webp";
+import buildbitReports from "../assets/images/buildbit-pos/reports2.webp";
+import buildbitSettings from "../assets/images/buildbit-pos/settings.webp";
+import buildbitVideo from "../assets/videos/Buildbit_Pos_Intro.mp4";
+
+import bashithaLogin from "../assets/images/bashitha-ceramic/login.webp";
+import bashithaActivity from "../assets/images/bashitha-ceramic/activity.webp";
+import bashithaAddProducts from "../assets/images/bashitha-ceramic/add_products.webp";
+import bashithaProductList from "../assets/images/bashitha-ceramic/product List.webp";
+import bashithaRegister from "../assets/images/bashitha-ceramic/register.webp";
+import bashithaBilling from "../assets/images/bashitha-ceramic/Billing.webp";
+import bashithaUserManagement from "../assets/images/bashitha-ceramic/user_management.webp";
+import bashithaReporting from "../assets/images/bashitha-ceramic/reporting.webp";
+import bashithaMobile from "../assets/images/bashitha-ceramic/Mobile_Cover.webp";
+
+import transportHeroImg from "../assets/images/transport-management/Seat_allocation.webp";
+import transportDataImg from "../assets/images/transport-management/dataset.webp";
+import transportWindowImg from "../assets/images/transport-management/allocation_window.webp";
+import transportMobileImg from "../assets/images/transport-management/mobile_view.webp";
+import transportVideo from "../assets/videos/Transport Intro.mp4";
+
 export const personal = {
   name: "Pasindu Hansana",
   role: "Full Stack Software Engineer",
@@ -26,7 +88,7 @@ export const personal = {
   availableForWork: true,
   stats: [
     { value: "3+", label: "Years of Industry Experience" },
-    { value: "4", label: "Production Systems" },
+    { value: "10", label: "Production Systems" },
     { value: "FinTech", label: "Payments & Auth" },
     { value: "AI/ML", label: "Research Published" },
   ],
@@ -45,6 +107,7 @@ export const projects = [
     subtitle: "IoT & AI Disaster Relief System",
     year: "2026",
     tag: "Published — ICTICM 2026",
+    featured: true,
     type: "Research / Full Stack",
     color: "#2a1810",
     accent: "#f97316",
@@ -81,6 +144,7 @@ export const projects = [
     subtitle: "Payment Processing Platform",
     year: "2026",
     tag: "Production",
+    featured: true,
     type: "FinTech / Full Stack",
     color: "#1a1810",
     accent: "#fb923c",
@@ -169,6 +233,231 @@ export const projects = [
           caption: "Platform demo",
         },
       ],
+    },
+  },
+  {
+    id: "thineth-villa",
+    title: "Thineth Villa",
+    subtitle: "Luxury Hospitality Website",
+    year: "2025",
+    tag: "Client Project",
+    type: "Tourism & Hospitality",
+    color: "#0a1f14",
+    accent: "#10b981",
+    cover: thinethHeroImg,
+    summary: "Thineth Villa is a premium villa showcase and booking platform designed to help luxury accommodation providers build a strong online presence. The website delivers an elegant browsing experience with immersive visuals, clear property information, and a smooth inquiry journey across all devices.",
+    description: `A modern luxury villa website that helps property owners showcase accommodations, highlight experiences, and attract potential guests through a premium digital experience.\n\nCreated to help villa businesses move beyond traditional online listings by providing a professional platform that builds trust, improves property visibility, and increases direct booking opportunities. The website strengthens brand credibility, creates a premium first impression, improves customer engagement, and helps convert website visitors into booking inquiries.`,
+    role: "Web Developer",
+    team: ["NexCode"],
+    supervisor: null,
+    tech: ["React", "Vite", "JavaScript", "Tailwind CSS", "Framer Motion"],
+    highlights: [
+      "Premium hospitality-focused design",
+      "Responsive customer experience",
+      "Modern high-performance website",
+      "Luxury property showcase with interactive gallery",
+    ],
+    resources: {
+      images: [
+        { url: thinethHeroImg, caption: "Luxury Villa Landing Experience" },
+        { url: thinethContactImg, caption: "Contact and Booking Inquiry Section" },
+        { url: thinethFeaturesImg, caption: "Villa Features Showcase" },
+        { url: thinethImg1, caption: "Website Component Showcase" },
+        { url: thinethTestimonialImg, caption: "Guest Testimonials Section" },
+        { url: thinethGalleryFullImg, caption: "Full Image Gallery Experience" },
+        { url: thinethGalleryImg, caption: "Property Gallery View" },
+        { url: thinethImg4, caption: "Website Component Showcase" },
+        { url: thinethPackagesImg, caption: "Villa Packages Section" },
+        { url: thinethImg2, caption: "Website Component Showcase" },
+        { url: thinethPackageOpenImg, caption: "Package Details Experience" },
+        { url: thinethBookingImg, caption: "Booking Interface" },
+      ],
+      videos: [
+        { url: thinethVideo, thumbnail: thinethHeroImg, caption: "Thineth Villa Website Walkthrough" },
+      ],
+    },
+  },
+  {
+    id: "velmora-travels",
+    title: "Velmora Travels",
+    subtitle: "Luxury Travel Website",
+    year: "2025",
+    tag: "Client Project",
+    featured: true,
+    type: "Tourism & Hospitality",
+    color: "#082c3a",
+    accent: "#06b6d4",
+    cover: velmoraHomeImg,
+    summary: "Velmora Travels is a premium travel agency website designed to showcase destinations, tour packages, and travel experiences through a modern, immersive digital experience. The platform helps strengthen the brand, engage visitors, and convert interest into travel inquiries.",
+    description: `A premium travel website that showcases destinations, tour packages, and services while encouraging customer inquiries.\n\nBuilt to establish a strong online presence and make it easier for travelers to discover, explore, and inquire about travel experiences. The platform enhances brand credibility, increases customer engagement, and helps generate more travel inquiries through a premium digital experience.`,
+    role: "Web Developer",
+    team: ["NexCode"],
+    supervisor: null,
+    tech: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Framer Motion"],
+    highlights: [
+      "Luxury digital brand experience",
+      "Fast-loading responsive website",
+      "Improved customer engagement",
+      "Higher inquiry conversion potential",
+    ],
+    resources: {
+      images: [
+        { url: velmoraHomeImg, caption: "Tourism website Landing page" },
+        { url: velmoraAboutImg, caption: "AboutUs Section" },
+        { url: velmoraTestimonialImg, caption: "Testimonials" },
+        { url: velmoraPackageDetailsImg, caption: "Tour Packages" },
+        { url: velmoraFaqImg, caption: "FAQ Section" },
+        { url: velmoraPackagesImg, caption: "Tour Packages" },
+        { url: velmoraPricesImg, caption: "Pricing Section" },
+        { url: velmoraGalleryImg, caption: "Image Gallery" },
+        { url: velmoraOffersImg, caption: "Special Offers" },
+        { url: velmoraHomefullImg, caption: "Home Page Full Screen Walkthrough" },
+        { url: velmoraToursImg, caption: "Tours Section" },
+        { url: velmoraContactImg, caption: "Contact Section" },
+      ],
+      videos: [
+        { url: velmoraVideo, thumbnail: velmoraHomeImg, caption: "Velmora Travels website walkthrough" },
+      ],
+    },
+  },
+  {
+    id: "buildbit-pos",
+    title: "BuildBit POS",
+    subtitle: "Retail Management System",
+    year: "2025",
+    tag: "Client Project",
+    featured: true,
+    type: "Retail",
+    color: "#1c1308",
+    accent: "#f59e0b",
+    cover: buildbitDashboardLight,
+    summary: "BuildBit POS is a modern point-of-sale and inventory management solution designed for hardware and retail businesses. The platform helps store owners manage sales, inventory, suppliers, customers, and reports through a simple and efficient digital system, replacing manual processes with a faster and more reliable retail experience.",
+    description: `A complete retail management platform that combines POS billing, inventory control, supplier management, and business reporting in one centralized system.\n\nDeveloped to help traditional retail businesses move from manual billing and spreadsheet-based tracking into a modern digital workflow that improves daily operations. Reduces billing errors, improves stock visibility, speeds up checkout processes, and gives business owners better control over sales and inventory decisions.`,
+    role: "Web Developer",
+    team: ["NexCode"],
+    supervisor: null,
+    tech: ["React", "Vite", "JavaScript", "Tailwind CSS", "Framer Motion", "Node.js", "Express.js", "MongoDB"],
+    highlights: [
+      "Digital retail workflow",
+      "Centralized sales management",
+      "Modern POS experience",
+      "Full inventory & supplier control",
+    ],
+    resources: {
+      images: [
+        { url: buildbitDashboardLight, caption: "Business Dashboard" },
+        { url: buildbitMobileLight, caption: "Mobile POS Experience" },
+        { url: buildbitPos, caption: "POS Checkout System" },
+        { url: buildbitInventory, caption: "Inventory Management" },
+        { url: buildbitSuppliers, caption: "Supplier Management" },
+        { url: buildbitCustomers, caption: "Customer Management" },
+        { url: buildbitPurchases, caption: "Purchase Management" },
+        { url: buildbitSalesHistory, caption: "Sales Tracking" },
+        { url: buildbitReports, caption: "Business Reports" },
+        { url: buildbitSettings, caption: "System Settings" },
+      ],
+      videos: [
+        { url: buildbitVideo, thumbnail: buildbitDashboardLight, caption: "BuildBit POS System Walkthrough" },
+      ],
+    },
+  },
+  {
+    id: "bashitha-ceramic-inventory",
+    title: "Bashitha Ceramic Inventory",
+    subtitle: "Inventory Management System",
+    year: "2025",
+    tag: "Client Project",
+    featured: true,
+    type: "Retail",
+    color: "#1c1308",
+    accent: "#f59e0b",
+    cover: bashithaLogin,
+    summary: "Bashitha Ceramic Inventory is a centralized inventory management system built to simplify stock operations for ceramic businesses. It provides real-time inventory visibility, supplier management, and reporting through a modern, easy-to-use web application.",
+    description: `A web-based inventory management system for tracking products, stock movements, suppliers, and inventory reports from a single dashboard.\n\nBuilt to replace manual spreadsheet-based inventory management with a faster, more accurate, and centralized digital solution. Reduces manual work, improves inventory accuracy, and gives businesses real-time visibility into stock and warehouse operations.`,
+    role: "Web Developer",
+    team: ["NexCode"],
+    supervisor: null,
+    tech: ["Next.js", "JavaScript", "Tailwind CSS", "Node.js", "Express.js", "MongoDB", "JWT"],
+    highlights: [
+      "Centralized inventory operations",
+      "Real-time stock visibility",
+      "Automated inventory tracking",
+      "Role-based authentication system",
+    ],
+    resources: {
+      images: [
+        { url: bashithaLogin, caption: "Login Page" },
+        { url: bashithaActivity, caption: "Activity Page" },
+        { url: bashithaAddProducts, caption: "Add Products Panel" },
+        { url: bashithaProductList, caption: "Product List" },
+        { url: bashithaRegister, caption: "Register Page" },
+        { url: bashithaBilling, caption: "Billing Page" },
+        { url: bashithaUserManagement, caption: "User Management Page" },
+        { url: bashithaReporting, caption: "Reporting Page" },
+      ],
+      videos: [],
+    },
+  },
+  {
+    id: "employee-transport-management",
+    title: "Employee Transport Management System",
+    subtitle: "Business Intelligence Solution",
+    year: "2025",
+    tag: "Client Project",
+    featured: true,
+    type: "Business Intelligence",
+    color: "#0a1a2e",
+    accent: "#0ea5e9",
+    cover: transportHeroImg,
+    summary: "A Power BI-based transport management solution designed to help organizations monitor employee transportation operations through centralized dashboards. The platform provides clear visibility into routes, vehicle usage, seat allocation, and operational performance, enabling smarter decisions through data-driven insights.",
+    description: `A business intelligence dashboard solution that helps organizations manage employee transport operations, analyze utilization, and improve reporting efficiency.\n\nCreated to replace manual transport tracking methods with a centralized reporting system that improves accuracy, saves administrative time, and supports better operational planning. Helps organizations optimize transport resources, reduce reporting effort, identify operational issues faster, and make informed decisions using real-time insights.`,
+    role: "BI Developer",
+    team: ["NexCode"],
+    supervisor: null,
+    tech: ["Power BI", "Power Query", "DAX", "Microsoft Excel", "SQL"],
+    highlights: [
+      "Data-driven transport decisions",
+      "Automated reporting workflow",
+      "Interactive management dashboards",
+      "Route & vehicle utilization analysis",
+    ],
+    resources: {
+      images: [
+        { url: transportHeroImg, caption: "Transport Management Dashboard" },
+        { url: transportDataImg, caption: "Transport Data Analysis" },
+        { url: transportWindowImg, caption: "Transport Allocation Dashboard" },
+      ],
+      videos: [
+        { url: transportVideo, thumbnail: transportHeroImg, caption: "Employee Transport Management Walkthrough" },
+      ],
+    },
+  },
+  {
+    id: "thread-py",
+    title: "Thread_PY",
+    subtitle: "Supply Chain Automation Tool",
+    year: "2024",
+    tag: "Automation",
+    featured: false,
+    type: "Automation",
+    color: "#1a1a2e",
+    accent: "#6366f1",
+    cover: "https://images.unsplash.com/photo-1553877522-43269d4ea984?w=1200&q=80",
+    summary: "An automation tool built for thread materials management using Excel-based data analysis. Automates email scraping, supplier communications, and identifies production continuation impact based on material shortfall analysis.",
+    description: `Thread_PY automates the analysis of thread material data from Excel spreadsheets to streamline supply chain operations.\n\nThe system performs automated email scraping for supplier information, sends automated notifications to suppliers about material requirements, and analyzes the production continuation impact based on identified shortfalls. This reduces manual procurement effort and enables faster decision-making in the supply chain.`,
+    role: "Developer",
+    team: ["Independent Project"],
+    supervisor: null,
+    tech: ["Python", "Excel", "Email Automation", "Data Analysis"],
+    highlights: [
+      "Automated Excel-based data analysis",
+      "Supplier email scraping & automation",
+      "Production impact identification",
+      "Reduced manual procurement effort",
+    ],
+    resources: {
+      images: [],
+      videos: [],
     },
   },
 ];

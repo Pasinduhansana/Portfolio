@@ -72,6 +72,15 @@ export function CloseIcon({ size = 20 }) {
   );
 }
 
+export function SearchIcon({ size = 14 }) {
+  return (
+    <svg width={size} height={size} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <circle cx="11" cy="11" r="7" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M16 16l4 4" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
 export function ExternalIcon({ size = 14 }) {
   return (
     <svg width={size} height={size} fill="none" stroke="currentColor" viewBox="0 0 24 24">
