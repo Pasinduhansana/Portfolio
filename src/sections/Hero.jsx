@@ -1,8 +1,20 @@
-import { personal } from "../data/portfolioData";
+import { useState, useEffect } from "react";
+import { personal, projects } from "../data/portfolioData";
 import Button from "../components/Button";
 import { GitHubIcon, ArrowRightIcon, LinkedInIcon } from "../components/Icons";
 
 export default function Hero() {
+  const [index, setIndex] = useState(0);
+
+  useEffect(() => {
+    const id = setInterval(() => {
+      setIndex((i) => (i + 1) % projects.length);
+    }, 4000);
+    return () => clearInterval(id);
+  }, []);
+
+  const offsetOf = (i) => (i - index + projects.length) % projects.length;
+
   return (
     <section className="hero-section">
       <div className="hero-bg">
@@ -20,18 +32,7 @@ export default function Hero() {
 
             <h1 className="hero-name">{personal.name}</h1>
 
-            <p className="hero-headline">{personal.headline}</p>
-
             <p className="hero-tagline">{personal.tagline}</p>
-
-            <div className="hero-stats">
-              {personal.stats.map((stat, i) => (
-                <div key={i} className="hero-stat">
-                  <span className="hero-stat-value">{stat.value}</span>
-                  <span className="hero-stat-label">{stat.label}</span>
-                </div>
-              ))}
-            </div>
 
             <div className="hero-actions">
               <Button href="#work" icon={<ArrowRightIcon size={14} />} iconPosition="right">
@@ -47,68 +48,52 @@ export default function Hero() {
           </div>
 
           <div className="hero-right">
-            <div className="hero-card">
-              <div className="hero-card-header">
-                <span className="hero-card-dot" />
-                <span className="hero-card-status">Open for opportunities</span>
-              </div>
-
-              <div className="hero-card-body">
-                <div className="hero-card-section">
-                  <span className="hero-card-section-icon">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                      <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
-                    </svg>
-                  </span>
-                  <div>
-                    <span className="hero-card-section-label">Current Focus</span>
-                    <p className="hero-card-section-text">FinTech payments &amp; AI-powered disaster response research</p>
-                  </div>
-                </div>
-
-                <div className="hero-card-divider" />
-
-                <div className="hero-card-section">
-                  <span className="hero-card-section-icon">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
-                      <circle cx="12" cy="10" r="3"/>
-                    </svg>
-                  </span>
-                  <div>
-                    <span className="hero-card-section-label">Location</span>
-                    <p className="hero-card-section-text">Sri Lanka &middot; Remote-ready</p>
-                  </div>
-                </div>
-
-                <div className="hero-card-divider" />
-
-                <div className="hero-card-values">
-                  <span className="hero-card-section-label" style={{ marginBottom: 10 }}>Engineering Approach</span>
-                  <div className="hero-card-value-item">
-                    <span className="hero-card-value-bullet" />
-                    <span>Production-first — ship reliable, not just features</span>
-                  </div>
-                  <div className="hero-card-value-item">
-                    <span className="hero-card-value-bullet" />
-                    <span>End-to-end ownership — design through deployment</span>
-                  </div>
-                  <div className="hero-card-value-item">
-                    <span className="hero-card-value-bullet" />
-                    <span>Measure what matters — data-driven decisions</span>
-                  </div>
-                </div>
-              </div>
-
-              <a href={`mailto:${personal.email}`} className="hero-card-cta">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-                  <polyline points="22,6 12,13 2,6"/>
-                </svg>
-                {personal.email}
-              </a>
+            <div className="hero-card-stack">
+              {projects.map((proj, i) => {
+                const offset = offsetOf(i);
+                return (
+                  <article
+                    key={proj.id}
+                    className="hero-project-card"
+                    data-offset={offset}
+                    style={{ "--project-accent": proj.accent }}
+                    onClick={() => setIndex(i)}
+                  >
+                    <div
+                      className="hero-project-cover"
+                      style={{ backgroundImage: `url(${proj.cover})` }}
+                    />
+                    <div className="hero-project-fade" />
+                    <div className="hero-project-body">
+                      <div className="hero-project-meta">
+                        <span className="hero-project-year">{proj.year}</span>
+                        <span className="hero-project-tag">{proj.tag}</span>
+                      </div>
+                      <h3 className="hero-project-title">{proj.title}</h3>
+                      <p className="hero-project-subtitle">{proj.subtitle}</p>
+                      <div className="hero-project-tech">
+                        {proj.tech.slice(0, 3).map((t) => (
+                          <span key={t}>{t}</span>
+                        ))}
+                      </div>
+                    </div>
+                    <span className="hero-project-counter">
+                      {i + 1}/{projects.length}
+                    </span>
+                  </article>
+                );
+              })}
             </div>
           </div>
+        </div>
+
+        <div className="hero-stats">
+          {personal.stats.map((stat, i) => (
+            <div key={i} className="hero-stat">
+              <span className="hero-stat-value">{stat.value}</span>
+              <span className="hero-stat-label">{stat.label}</span>
+            </div>
+          ))}
         </div>
       </div>
     </section>
