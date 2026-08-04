@@ -1,7 +1,8 @@
 import { personal } from "../data/portfolioData";
 import { useReveal } from "../hooks/useReveal";
 import Button from "../components/Button";
-import { MailIcon, LinkedInIcon } from "../components/Icons";
+import { MailIcon, LinkedInIcon, DownloadIcon } from "../components/Icons";
+import cvUrl from "../data/Pasindu_Hansana_CV.pdf";
 
 export default function Contact() {
   const ref = useReveal();
@@ -27,6 +28,9 @@ export default function Contact() {
             </Button>
             <Button href={personal.linkedin} variant="secondary" icon={<LinkedInIcon size={14} />} target="_blank" rel="noopener noreferrer">
               LinkedIn
+            </Button>
+            <Button href={cvUrl} download="Pasindu_Hansana_CV.pdf" variant="secondary" icon={<DownloadIcon size={14} />}>
+              Download CV
             </Button>
           </div>
         </div>

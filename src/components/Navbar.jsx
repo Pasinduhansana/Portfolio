@@ -3,7 +3,8 @@ import { Link, useLocation } from "react-router-dom";
 import { useTheme } from "../ThemeContext";
 import { personal, nav } from "../data/portfolioData";
 import Button from "./Button";
-import { SunIcon, MoonIcon, MenuIcon, CloseIcon } from "./Icons";
+import { SunIcon, MoonIcon, MenuIcon, CloseIcon, DownloadIcon } from "./Icons";
+import cvUrl from "../data/Pasindu_Hansana_CV.pdf";
 
 export default function Navbar() {
   const { dark, toggle } = useTheme();
@@ -68,6 +69,10 @@ export default function Navbar() {
 
           <Button href={linkHref("/#contact")} size="sm" className="hidden-mobile">
             Contact
+          </Button>
+
+          <Button href={cvUrl} download="Pasindu_Hansana_CV.pdf" size="sm" variant="secondary" className="hidden-mobile" icon={<DownloadIcon size={14} />} iconPosition="right">
+            Download CV
           </Button>
 
           <Button variant="icon" onClick={() => setOpen(!open)} className="show-mobile" aria-label="Menu">
