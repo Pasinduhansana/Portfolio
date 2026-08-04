@@ -1,8 +1,8 @@
 import AnimatedTimeline from "../components/AnimatedTimeline";
-import { certifications, achievements } from "../data/portfolioData";
+import { achievements } from "../data/portfolioData";
 
 export default function Certifications() {
-  const items = [...certifications, ...achievements];
+  const items = [...achievements];
 
   return (
     <AnimatedTimeline
