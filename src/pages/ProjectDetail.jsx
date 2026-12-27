@@ -2,6 +2,7 @@ import { useParams, useNavigate } from "react-router-dom";
 import { useEffect, useRef, useState } from "react";
 import { projects } from "../data/portfolioData";
 import Button from "../components/Button";
+import ArchitectureCanvas from "../components/ArchitectureCanvas";
 import { useReveal } from "../hooks/useReveal";
 import { gsap } from "../hooks/useGsap";
 import { ArrowLeftIcon, ArrowRightIcon, ExternalIcon, CloseIcon } from "../components/Icons";
@@ -85,6 +86,7 @@ export default function ProjectDetail() {
   }
 
   const paragraphs = proj.description.split("\n\n").filter(Boolean);
+  const hasCeoOverview = Boolean(proj.problem && proj.solution);
   const resources = proj.resources || { images: [], videos: [] };
   const hasResources = resources.images.length > 0 || resources.videos.length > 0;
   const idx = projects.findIndex((p) => p.id === id);
@@ -127,11 +129,24 @@ export default function ProjectDetail() {
         <div className="proj-grid">
           <div>
             <p className="reveal section-label">Overview</p>
-            <div className="reveal reveal-delay-1" style={{ display: "flex", flexDirection: "column", gap: 18, marginBottom: 56 }}>
-              {paragraphs.map((p, i) => (
-                <p key={i} style={{ fontSize: 15, color: "var(--muted)", lineHeight: 1.85 }}>{p}</p>
-              ))}
-            </div>
+            {hasCeoOverview ? (
+              <div className="reveal reveal-delay-1 ceo-overview">
+                <div className="ceo-card ceo-card-problem">
+                  <p className="ceo-card-label">The Problem</p>
+                  <p className="ceo-card-text">{proj.problem}</p>
+                </div>
+                <div className="ceo-card ceo-card-solution">
+                  <p className="ceo-card-label">The Solution</p>
+                  <p className="ceo-card-text">{proj.solution}</p>
+                </div>
+              </div>
+            ) : (
+              <div className="reveal reveal-delay-1" style={{ display: "flex", flexDirection: "column", gap: 18, marginBottom: 56 }}>
+                {paragraphs.map((p, i) => (
+                  <p key={i} style={{ fontSize: 15, color: "var(--muted)", lineHeight: 1.85 }}>{p}</p>
+                ))}
+              </div>
+            )}
 
             <div className="reveal reveal-delay-2">
               <p className="section-label" style={{ marginBottom: 20 }}>Key Highlights</p>
@@ -183,6 +198,19 @@ export default function ProjectDetail() {
             </Button>
           </div>
         </div>
+
+        {proj.architecture && (
+          <div className="reveal arch-section">
+            <p className="section-label">System Architecture</p>
+            <h2 style={{ fontSize: "clamp(22px, 4vw, 32px)", fontWeight: 800, letterSpacing: "-0.03em", color: "var(--text)", marginBottom: 8 }}>
+              How it fits together
+            </h2>
+            <p style={{ fontSize: 14, color: "var(--muted)", marginBottom: 28, maxWidth: 640, lineHeight: 1.7 }}>
+              Every node and connection below reflects the live implementation — from field sensors to edge inference, camp services, and cloud sync.
+            </p>
+            <ArchitectureCanvas data={proj.architecture} accent={proj.accent} />
+          </div>
+        )}
 
         {hasResources && (
           <div className="reveal" style={{ marginTop: 80, paddingTop: 56, borderTop: "1px solid var(--border)" }}>
