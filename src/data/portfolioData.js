@@ -96,8 +96,8 @@ export const personal = {
 
 export const about = {
   headline: "Engineering is craft. I treat it that way.",
-  bio: "Full Stack Software Engineer with three years of industry experience across FinTech, supply chain, and AI research. I've taken products from whiteboard to production — architecting backend services, designing frontend systems, building CI/CD pipelines, and deploying ML models powering it all.",
-  bio2: "My research on an IoT–AI disaster management framework — Smart Camp Box — was published at ICTICM 2026. I focus on building systems that are reliable, observable, and built to scale.",
+  bio: "Full Stack Software Engineer with three years of industry experience across FinTech, supply chain, and AI research. I've taken products from whiteboard to production - architecting backend services, designing frontend systems, building CI/CD pipelines, and deploying ML models powering it all.",
+  bio2: "My research on an IoT-AI disaster management framework - Smart Camp Box - was published and presented at IEEE ICAC 2026 and also published at ICTICM 2026. I focus on building systems that are reliable, observable, and built to scale.",
 };
 
 export const projects = [
@@ -106,23 +106,23 @@ export const projects = [
     title: "Smart Camp Box",
     subtitle: "IoT & AI Disaster Relief System",
     year: "2026",
-    tag: "Published — ICTICM 2026",
+    tag: "Published - ICAC 2026 & ICTICM 2026",
     featured: true,
     type: "Research / Full Stack",
     color: "#2a1810",
     accent: "#f97316",
     cover: Campbox_dashboard,
-    summary: "Designed and developed an integrated IoT–AI disaster relief framework for Sri Lanka, published at ICTICM 2026 — combining real-time sensor networks, ML-based risk prediction, and intelligent message routing into a single deployable platform.",
-    description: `Smart Camp Box is Sri Lanka's first unified disaster relief camp management platform, integrating three intelligent subsystems into a single deployable solution for relief coordinators.\n\nThe system includes real-time flood and landslide risk monitoring using GPS elevation analysis, river gauge data, and watershed modelling. PAGES (Psycho-Attentional Gated Educational System) provides adaptive education support for children displaced in camps. SAAMP (Semantic-Aware Adaptive Message Prioritization) intelligently routes and prioritises MQTT messages under constrained network conditions.\n\nWe also developed Sri Lanka's first unified flood intelligence API — a single endpoint combining multiple live data sources for localised flood forecasting.`,
+    summary: "Designed and developed an integrated IoT-AI disaster relief framework for Sri Lanka, published and presented at IEEE ICAC 2026 (Paper ID: 429) and published at ICTICM 2026 - combining real-time sensor networks, ML-based risk prediction, and intelligent message routing into a single deployable platform.",
+    description: `Smart Camp Box is Sri Lanka's first unified disaster relief camp management platform, integrating three intelligent subsystems into a single deployable solution for relief coordinators.\n\nThe system includes real-time flood and landslide risk monitoring using GPS elevation analysis, river gauge data, and watershed modelling. PAGES (Psycho-Attentional Gated Educational System) provides adaptive education support for children displaced in camps. SAAMP (Semantic-Aware Adaptive Message Prioritization) intelligently routes and prioritises MQTT messages under constrained network conditions.\n\nWe also developed Sri Lanka's first unified flood intelligence API - a single endpoint combining multiple live data sources for localised flood forecasting.`,
     role: "Lead Developer & Researcher",
     team: ["Kashmira S S", "Hansana G P", "Deerasinghe A D S N S"],
     supervisor: "Prof. Anuradha Jayakody & Ms. Shashika Lokuliyana",
     tech: ["MERN Stack", "Python", "TensorFlow","Arduino", "IoT", "MQTT", "REST APIs", "Tailwind CSS"],
     highlights: [
+      "Published & presented at IEEE ICAC 2026 (Paper ID: 429)",
       "Published at ICTICM 2026",
       "3 intelligent subsystems in one platform",
       "Sri Lanka's first unified flood intelligence API",
-      "Real-time multi-source crisis coordination",
     ],
     resources: {
       images: [
@@ -544,11 +544,21 @@ export const certifications = [
 
 export const achievements = [
   {
-    title: "Research Paper Published — ICTICM 2026",
-    organization: "Smart Camp Box · SLIIT",
+    title: "IEEE ICAC 2026 - Paper Published & Presented",
+    organization: "8th IEEE International Conference on Advancements in Computing (SLIIT)",
     date: "2026",
     highlights: [
-      "IoT–AI disaster relief framework accepted at international conference",
+      "Paper ID: 429 - \"Smart-Camp Box: An Integrated IoT and Artificial Intelligence Framework for Safety, Communication, Psychological Support, and Resource Optimization in Disaster Relief Camps\"",
+      "Presented as lead author; co-authors: Suhansa Kashmira, Shakya Deerasinghe (SLIIT)",
+      "Certificate received for conference publication/presentation (ICAC 2026)",
+    ],
+  },
+  {
+    title: "Research Paper Published - ICTICM 2026",
+    organization: "Smart Camp Box - SLIIT",
+    date: "2026",
+    highlights: [
+      "IoT-AI disaster relief framework published at ICTICM 2026",
       "Lead developer on Sri Lanka's first unified flood intelligence API",
     ],
   },
