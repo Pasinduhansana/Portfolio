@@ -25,6 +25,14 @@
     --hero-glow: rgba(249,115,22,0.09);
     --proj-overlay: rgba(0,0,0,0.82);
     --proj-fade: rgba(0,0,0,0.85);
+    --arch-line: rgba(250,246,240,0.34);
+    --arch-line-strong: rgba(250,246,240,0.55);
+    --arch-group-fill: rgba(255,255,255,0.03);
+    --arch-group-stroke: rgba(255,255,255,0.14);
+    --arch-node-stroke: rgba(255,255,255,0.14);
+    --arch-node-stroke-hover: rgba(255,255,255,0.36);
+    --arch-panel-bg: rgba(20, 16, 9, 0.94);
+    --arch-panel-border: rgba(255,255,255,0.1);
   }
   :root.light {
     --bg: #faf8f5;
@@ -46,6 +54,14 @@
     --hero-glow: rgba(234,88,12,0.07);
     --proj-overlay: rgba(0,0,0,0.55);
     --proj-fade: rgba(0,0,0,0.6);
+    --arch-line: rgba(28,20,16,0.38);
+    --arch-line-strong: rgba(28,20,16,0.62);
+    --arch-group-fill: rgba(234,88,12,0.04);
+    --arch-group-stroke: rgba(28,20,16,0.18);
+    --arch-node-stroke: rgba(28,20,16,0.16);
+    --arch-node-stroke-hover: rgba(28,20,16,0.4);
+    --arch-panel-bg: rgba(255,255,255,0.96);
+    --arch-panel-border: rgba(28,20,16,0.12);
   }
 
   html { scroll-behavior: smooth; }
@@ -1060,7 +1076,7 @@
   cursor: pointer;
   transition: background 0.2s ease, border-color 0.2s ease;
 }
-.arch-zoom button:hover { background: var(--surface2); border-color: rgba(255,255,255,0.14); }
+.arch-zoom button:hover { background: var(--surface2); border-color: var(--arch-node-stroke-hover); }
 .arch-viewport {
   position: relative;
   border-radius: 18px;
@@ -1075,10 +1091,10 @@
 .arch-viewport.is-dragging { cursor: grabbing; }
 .arch-svg { width: 100%; height: 100%; display: block; }
 .arch-group-rect {
-  fill: rgba(255,255,255,0.025);
-  stroke: rgba(255,255,255,0.08);
-  stroke-width: 1;
-  stroke-dasharray: 5 5;
+  fill: var(--arch-group-fill);
+  stroke: var(--arch-group-stroke);
+  stroke-width: 1.15;
+  stroke-dasharray: none;
 }
 .arch-group-label {
   fill: var(--muted);
@@ -1086,39 +1102,42 @@
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  opacity: 0.75;
+  opacity: 0.9;
 }
 .arch-edge-hit {
   fill: none;
   stroke: transparent;
-  stroke-width: 14;
+  stroke-width: 16;
 }
 .arch-edge-line {
   fill: none;
-  stroke: rgba(255,255,255,0.28);
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+  stroke: var(--arch-line);
+  stroke-width: 1.7;
+  stroke-linecap: butt;
+  stroke-linejoin: miter;
+  stroke-dasharray: 8 8;
   transition: stroke 0.25s ease;
-  animation: arch-flow 1.4s linear infinite;
+  animation: arch-flow 0.9s linear infinite;
 }
-.arch-edge.is-hot .arch-edge-line { stroke-width: 2.2; }
+.arch-edge.is-hot .arch-edge-line {
+  stroke: var(--accent);
+  stroke-width: 2.3;
+  stroke-dasharray: 9 7;
+}
 .arch-edge.is-hot { filter: drop-shadow(0 0 6px rgba(249,115,22,0.35)); }
 @keyframes arch-flow {
-  to { stroke-dashoffset: -24; }
+  to { stroke-dashoffset: -16; }
 }
-.arch-edge-line {
-  stroke-dasharray: 7 6;
-}
-.arch-node { cursor: pointer; outline: none; }
+.arch-node { cursor: grab; outline: none; touch-action: none; }
+.arch-node:active { cursor: grabbing; }
 .arch-node-rect {
   fill: var(--bg2);
-  stroke: rgba(255,255,255,0.12);
+  stroke: var(--arch-node-stroke);
   stroke-width: 1.2;
   transition: stroke 0.2s ease, fill 0.2s ease;
 }
 .arch-node:hover .arch-node-rect,
-.arch-node:focus-visible .arch-node-rect { stroke: rgba(255,255,255,0.3); fill: var(--surface2); }
+.arch-node:focus-visible .arch-node-rect { stroke: var(--arch-node-stroke-hover); fill: var(--surface2); }
 .arch-node.is-selected .arch-node-rect { fill: var(--surface2); }
 .arch-node-icon { color: var(--muted); transition: color 0.2s ease; pointer-events: none; }
 .arch-node:hover .arch-node-icon,
@@ -1142,10 +1161,10 @@
   width: min(300px, calc(100% - 32px));
   padding: 20px 22px;
   border-radius: 14px;
-  background: rgba(20, 16, 9, 0.92);
-  border: 1px solid rgba(255,255,255,0.1);
+  background: var(--arch-panel-bg);
+  border: 1px solid var(--arch-panel-border);
   backdrop-filter: blur(12px);
-  box-shadow: 0 16px 48px rgba(0,0,0,0.45);
+  box-shadow: 0 16px 48px rgba(0,0,0,0.25);
   animation: arch-panel-in 0.25s ease;
   z-index: 5;
 }

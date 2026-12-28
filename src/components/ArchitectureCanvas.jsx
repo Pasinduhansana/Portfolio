@@ -58,7 +58,19 @@ const ICONS = {
   ),
 };
 
-function getSidePoint(node, side, offset = 0) {
+const GRID = 6;
+const NODE_PAD = 14;
+const STUB = 24;
+const TURN_COST = 14;
+const OCC_COST = 30;
+const DIRS = [
+  [1, 0],
+  [0, 1],
+  [-1, 0],
+  [0, -1],
+];
+
+function sidePoint(node, side, offset = 0) {
   const hw = node.w / 2;
   const hh = node.h / 2;
   switch (side) {
@@ -75,14 +87,358 @@ function getSidePoint(node, side, offset = 0) {
   }
 }
 
-function buildPath(edge, nodeMap) {
-  const from = nodeMap[edge.from];
-  const to = nodeMap[edge.to];
-  if (!from || !to) return "";
-  const start = getSidePoint(from, edge.fromSide, edge.fromOffset);
-  const end = getSidePoint(to, edge.toSide, edge.toOffset);
-  const pts = [start, ...(edge.waypoints || []), end];
+function sideNormal(side) {
+  if (side === "left") return [-1, 0];
+  if (side === "right") return [1, 0];
+  if (side === "top") return [0, -1];
+  return [0, 1];
+}
+
+function autoSides(from, to) {
+  const dx = to.x - from.x;
+  const dy = to.y - from.y;
+  if (Math.abs(dx) >= Math.abs(dy)) {
+    return dx >= 0 ? ["right", "left"] : ["left", "right"];
+  }
+  return dy >= 0 ? ["bottom", "top"] : ["top", "bottom"];
+}
+
+class MinHeap {
+  constructor() {
+    this.a = [];
+  }
+  push(item) {
+    this.a.push(item);
+    let i = this.a.length - 1;
+    while (i > 0) {
+      const p = (i - 1) >> 1;
+      if (this.a[p].f <= this.a[i].f) break;
+      const t = this.a[p];
+      this.a[p] = this.a[i];
+      this.a[i] = t;
+      i = p;
+    }
+  }
+  pop() {
+    const top = this.a[0];
+    const last = this.a.pop();
+    if (this.a.length) {
+      this.a[0] = last;
+      let i = 0;
+      for (;;) {
+        const l = i * 2 + 1;
+        const r = i * 2 + 2;
+        let s = i;
+        if (l < this.a.length && this.a[l].f < this.a[s].f) s = l;
+        if (r < this.a.length && this.a[r].f < this.a[s].f) s = r;
+        if (s === i) break;
+        const t = this.a[s];
+        this.a[s] = this.a[i];
+        this.a[i] = t;
+        i = s;
+      }
+    }
+    return top;
+  }
+  get size() {
+    return this.a.length;
+  }
+}
+
+function nearestFreeCell(si, sj, isBlocked, cols, rows) {
+  if (si >= 1 && sj >= 1 && si < cols - 1 && sj < rows - 1 && !isBlocked(si, sj)) return [si, sj];
+  const seen = new Set([`${si},${sj}`]);
+  const q = [[si, sj, 0]];
+  while (q.length) {
+    const [i, j, d] = q.shift();
+    if (d > 0 && !isBlocked(i, j)) return [i, j];
+    if (d >= 40) continue;
+    for (const [di, dj] of DIRS) {
+      const ni = i + di;
+      const nj = j + dj;
+      const key = `${ni},${nj}`;
+      if (seen.has(key)) continue;
+      if (ni < 1 || nj < 1 || ni >= cols - 1 || nj >= rows - 1) continue;
+      seen.add(key);
+      q.push([ni, nj, d + 1]);
+    }
+  }
+  return [si, sj];
+}
+
+function cellAlongNormal(p, n, isBlocked, cols, rows) {
+  let i = Math.round(p[0] / GRID);
+  let j = Math.round(p[1] / GRID);
+  const minOut = Math.max(1, Math.ceil(STUB / GRID));
+  for (let s = 0; s < minOut; s++) {
+    i += n[0];
+    j += n[1];
+  }
+  if (i < 1) i = 1;
+  if (j < 1) j = 1;
+  if (i >= cols - 1) i = cols - 2;
+  if (j >= rows - 1) j = rows - 2;
+  return nearestFreeCell(i, j, isBlocked, cols, rows);
+}
+
+function astar(cols, rows, isBlocked, isOcc, start, goal) {
+  const [si, sj] = start;
+  const [gi, gj] = goal;
+  if (si === gi && sj === gj) return [start];
+
+  const open = new MinHeap();
+  const best = new Map();
+  const parent = new Map();
+  const h = (i, j) => Math.abs(i - gi) + Math.abs(j - gj);
+
+  const startKey = `${si},${sj},-1`;
+  best.set(startKey, 0);
+  open.push({ i: si, j: sj, d: -1, g: 0, f: h(si, sj), key: startKey });
+
+  const closed = new Set();
+  let foundKey = null;
+
+  while (open.size) {
+    const cur = open.pop();
+    if (closed.has(cur.key)) continue;
+    closed.add(cur.key);
+
+    if (cur.i === gi && cur.j === gj) {
+      foundKey = cur.key;
+      break;
+    }
+
+    for (let d = 0; d < 4; d++) {
+      const ni = cur.i + DIRS[d][0];
+      const nj = cur.j + DIRS[d][1];
+      if (ni < 0 || nj < 0 || ni >= cols || nj >= rows) continue;
+      if (isBlocked(ni, nj)) continue;
+
+      let step = 1;
+      if (cur.d !== -1 && cur.d !== d) step += TURN_COST;
+      if (isOcc(ni, nj)) step += OCC_COST;
+      const g = cur.g + step;
+      const nkey = `${ni},${nj},${d}`;
+      if (best.has(nkey) && best.get(nkey) <= g) continue;
+      best.set(nkey, g);
+      parent.set(nkey, cur.key);
+      open.push({ i: ni, j: nj, d, g, f: g + h(ni, nj), key: nkey });
+    }
+  }
+
+  if (!foundKey) return null;
+
+  const cells = [];
+  let k = foundKey;
+  while (k) {
+    const parts = k.split(",");
+    cells.push([+parts[0], +parts[1]]);
+    k = parent.get(k);
+  }
+  cells.reverse();
+  return cells;
+}
+
+function simplifyPoints(pts) {
+  const out = [];
+  for (const p of pts) {
+    const q = [Math.round(p[0] * 10) / 10, Math.round(p[1] * 10) / 10];
+    if (!out.length || out[out.length - 1][0] !== q[0] || out[out.length - 1][1] !== q[1]) {
+      out.push(q);
+    }
+  }
+  const merged = [];
+  for (const p of out) {
+    while (merged.length >= 2) {
+      const a = merged[merged.length - 2];
+      const b = merged[merged.length - 1];
+      const cross = (b[0] - a[0]) * (p[1] - b[1]) - (b[1] - a[1]) * (p[0] - b[0]);
+      const dot = (p[0] - b[0]) * (b[0] - a[0]) + (p[1] - b[1]) * (b[1] - a[1]);
+      if (Math.abs(cross) < 0.01 && dot >= 0) merged.pop();
+      else break;
+    }
+    merged.push(p);
+  }
+  return absorbMicroJogs(merged, 3);
+}
+
+function collinearBetween(a, b, c) {
+  const cross = (b[0] - a[0]) * (c[1] - b[1]) - (b[1] - a[1]) * (c[0] - b[0]);
+  if (Math.abs(cross) > 0.05) return false;
+  const dot = (b[0] - a[0]) * (c[0] - b[0]) + (b[1] - a[1]) * (c[1] - b[1]);
+  return dot >= -0.01;
+}
+
+function absorbMicroJogs(pts, eps) {
+  let out = pts.slice();
+  let changed = true;
+  let guard = 0;
+  while (changed && guard++ < 50) {
+    changed = false;
+    for (let i = 1; i < out.length; i++) {
+      const a = out[i - 1];
+      const b = out[i];
+      const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+      if (len >= eps) continue;
+
+      if (i === out.length - 1) {
+        if (i >= 2) {
+          const prev = out[i - 2];
+          if (Math.abs(prev[0] - b[0]) < 0.05 || Math.abs(prev[1] - b[1]) < 0.05) {
+            out.splice(i - 1, 1);
+            changed = true;
+            break;
+          }
+        }
+        continue;
+      }
+
+      const c = out[i + 1];
+      if (collinearBetween(a, b, c)) {
+        out.splice(i, 1);
+        changed = true;
+        break;
+      }
+      if (i >= 2) {
+        const prev = out[i - 2];
+        if (collinearBetween(prev, a, b)) {
+          out.splice(i - 1, 1);
+          changed = true;
+          break;
+        }
+      }
+
+      const horizJog =
+        Math.abs(a[1] - b[1]) < 0.05 &&
+        Math.abs(b[0] - c[0]) < 0.05 &&
+        Math.abs(a[0] - b[0]) > 0.05 &&
+        Math.abs(b[1] - c[1]) > 0.05;
+      if (horizJog) {
+        out.splice(i - 1, 3, a, [a[0], c[1]], c);
+        changed = true;
+        break;
+      }
+
+      const vertJog =
+        Math.abs(a[0] - b[0]) < 0.05 &&
+        Math.abs(b[1] - c[1]) < 0.05 &&
+        Math.abs(a[1] - b[1]) > 0.05 &&
+        Math.abs(c[0] - a[0]) > 0.05;
+      if (vertJog) {
+        out.splice(i - 1, 3, a, [c[0], a[1]], c);
+        changed = true;
+        break;
+      }
+    }
+  }
+  const dedup = [];
+  for (const p of out) {
+    if (!dedup.length || dedup[dedup.length - 1][0] !== p[0] || dedup[dedup.length - 1][1] !== p[1]) {
+      dedup.push(p);
+    }
+  }
+  return dedup;
+}
+
+function toPath(pts) {
+  if (!pts.length) return "";
   return pts.map((p, i) => `${i === 0 ? "M" : "L"} ${p[0]} ${p[1]}`).join(" ");
+}
+
+function manhattanEntry(a, b, fromNormal) {
+  if (Math.abs(a[0] - b[0]) < 0.05 || Math.abs(a[1] - b[1]) < 0.05) return [b];
+  const firstHorizontal = fromNormal[0] !== 0;
+  const bend = firstHorizontal ? [b[0], a[1]] : [a[0], b[1]];
+  return [bend, b];
+}
+
+function manhattanExit(a, b, toNormal) {
+  if (Math.abs(a[0] - b[0]) < 0.05 || Math.abs(a[1] - b[1]) < 0.05) return [b];
+  const lastHorizontal = toNormal[0] !== 0;
+  const bend = lastHorizontal ? [a[0], b[1]] : [b[0], a[1]];
+  return [bend, b];
+}
+
+function renderCellPath(cells, p0, n0, p1, n1) {
+  if (cells.length === 1) {
+    const c = [cells[0][0] * GRID, cells[0][1] * GRID];
+    if (Math.abs(p0[0] - p1[0]) < 0.05 || Math.abs(p0[1] - p1[1]) < 0.05) {
+      return simplifyPoints([p0, c, p1]);
+    }
+    return simplifyPoints([p0, ...manhattanEntry(p0, c, n0), ...manhattanExit(c, p1, n1)]);
+  }
+
+  const pts = cells.map(([i, j]) => [i * GRID, j * GRID]);
+  const head = manhattanEntry(p0, pts[0], n0);
+  const tail = manhattanExit(pts[pts.length - 1], p1, n1);
+
+  return simplifyPoints([p0, ...head, ...pts, ...tail, p1]);
+}
+
+function routeAllEdges(edgeDefs, nodes, width, height) {
+  const cols = Math.ceil(width / GRID) + 2;
+  const rows = Math.ceil(height / GRID) + 2;
+
+  const blocked = new Uint8Array(cols * rows);
+  for (const n of nodes) {
+    const x0 = n.x - n.w / 2 - NODE_PAD;
+    const x1 = n.x + n.w / 2 + NODE_PAD;
+    const y0 = n.y - n.h / 2 - NODE_PAD;
+    const y1 = n.y + n.h / 2 + NODE_PAD;
+    const i0 = Math.max(0, Math.floor(x0 / GRID));
+    const i1 = Math.min(cols - 1, Math.floor(x1 / GRID));
+    const j0 = Math.max(0, Math.floor(y0 / GRID));
+    const j1 = Math.min(rows - 1, Math.floor(y1 / GRID));
+    for (let j = j0; j <= j1; j++) {
+      for (let i = i0; i <= i1; i++) blocked[j * cols + i] = 1;
+    }
+  }
+  const isBlocked = (i, j) => i < 0 || j < 0 || i >= cols || j >= rows || blocked[j * cols + i] === 1;
+
+  const occ = new Uint8Array(cols * rows);
+  const isOcc = (i, j) => occ[j * cols + i] === 1;
+
+  const nodeMap = {};
+  for (const n of nodes) nodeMap[n.id] = n;
+
+  return edgeDefs.map((edge) => {
+    const from = nodeMap[edge.from];
+    const to = nodeMap[edge.to];
+    if (!from || !to) return { ...edge, path: "" };
+
+    const [fromSide, toSide] =
+      edge.fromSide && edge.toSide ? [edge.fromSide, edge.toSide] : autoSides(from, to);
+
+    const p0 = sidePoint(from, fromSide, edge.fromOffset || 0);
+    const p1 = sidePoint(to, toSide, edge.toOffset || 0);
+    const n0 = sideNormal(fromSide);
+    const n1 = sideNormal(toSide);
+
+    const start = cellAlongNormal(p0, n0, isBlocked, cols, rows);
+    const goal = cellAlongNormal(p1, n1, isBlocked, cols, rows);
+
+    const cells = astar(cols, rows, isBlocked, isOcc, start, goal);
+
+    if (!cells) {
+      const sc = [start[0] * GRID, start[1] * GRID];
+      const ec = [goal[0] * GRID, goal[1] * GRID];
+      const midX = (sc[0] + ec[0]) / 2;
+      const midY = (sc[1] + ec[1]) / 2;
+      const horizontal = n0[0] !== 0;
+      const raw = horizontal
+        ? [p0, [sc[0], p0[1]], sc, [midX, sc[1]], [midX, ec[1]], ec, [ec[0], p1[1]], p1]
+        : [p0, [p0[0], sc[1]], sc, [sc[0], midY], [ec[0], midY], ec, [p1[0], ec[1]], p1];
+      return { ...edge, path: toPath(simplifyPoints(raw)) };
+    }
+
+    const path = toPath(renderCellPath(cells, p0, n0, p1, n1));
+
+    for (const [i, j] of cells) {
+      if (i >= 0 && j >= 0 && i < cols && j < rows) occ[j * cols + i] = 1;
+    }
+
+    return { ...edge, path };
+  });
 }
 
 export default function ArchitectureCanvas({ data, accent = "#f97316" }) {
@@ -94,12 +450,34 @@ export default function ArchitectureCanvas({ data, accent = "#f97316" }) {
   const [dragging, setDragging] = useState(false);
   const dragRef = useRef({ startX: 0, startY: 0, origX: 0, origY: 0, moved: false });
   const pinchRef = useRef(null);
+  const nodeDragRef = useRef(null);
+  const suppressClickRef = useRef(false);
+
+  const [positions, setPositions] = useState(() => {
+    const m = new Map();
+    data.nodes.forEach((n) => m.set(n.id, { x: n.x, y: n.y }));
+    return m;
+  });
+
+  useEffect(() => {
+    const m = new Map();
+    data.nodes.forEach((n) => m.set(n.id, { x: n.x, y: n.y }));
+    setPositions(m);
+  }, [data.nodes]);
+
+  const nodes = useMemo(
+    () => data.nodes.map((n) => {
+      const p = positions.get(n.id);
+      return p ? { ...n, x: p.x, y: p.y } : n;
+    }),
+    [data.nodes, positions]
+  );
 
   const nodeMap = useMemo(() => {
     const m = {};
-    data.nodes.forEach((n) => (m[n.id] = n));
+    nodes.forEach((n) => (m[n.id] = n));
     return m;
-  }, [data.nodes]);
+  }, [nodes]);
 
   const fitView = useCallback(() => {
     setView({ x: 0, y: 0, w: data.width, h: data.height });
@@ -225,17 +603,64 @@ export default function ArchitectureCanvas({ data, accent = "#f97316" }) {
     };
   }, [onTouchStart, onTouchMove]);
 
+  const onNodePointerDown = useCallback(
+    (e, node) => {
+      e.stopPropagation();
+      e.currentTarget.setPointerCapture?.(e.pointerId);
+      const [ox, oy] = toSvgPoint(e.clientX, e.clientY);
+      nodeDragRef.current = {
+        id: node.id,
+        clientX: e.clientX,
+        clientY: e.clientY,
+        grabDX: ox - node.x,
+        grabDY: oy - node.y,
+        moved: false,
+      };
+    },
+    [toSvgPoint]
+  );
+
+  const onNodePointerMove = useCallback(
+    (e, node) => {
+      const d = nodeDragRef.current;
+      if (!d || d.id !== node.id) return;
+      if (!d.moved) {
+        const dist = Math.hypot(e.clientX - d.clientX, e.clientY - d.clientY);
+        if (dist < 4) return;
+        d.moved = true;
+      }
+      const [px, py] = toSvgPoint(e.clientX, e.clientY);
+      const hw = node.w / 2;
+      const hh = node.h / 2;
+      const x = Math.min(data.width - hw, Math.max(hw, px - d.grabDX));
+      const y = Math.min(data.height - hh, Math.max(hh, py - d.grabDY));
+      setPositions((prev) => {
+        const next = new Map(prev);
+        next.set(node.id, { x, y });
+        return next;
+      });
+    },
+    [toSvgPoint, data.width, data.height]
+  );
+
+  const onNodePointerUp = useCallback((e, node) => {
+    const d = nodeDragRef.current;
+    if (d && d.id === node.id && d.moved) {
+      suppressClickRef.current = true;
+    }
+    nodeDragRef.current = null;
+  }, []);
+
   const selNode = selected ? nodeMap[selected] : null;
 
-  const edges = useMemo(
-    () =>
-      data.edges.map((e, i) => {
-        const path = buildPath(e, nodeMap);
-        const isHot = selected && (e.from === selected || e.to === selected);
-        return { ...e, path, isHot, key: i };
-      }),
-    [data.edges, nodeMap, selected]
-  );
+  const edges = useMemo(() => {
+    const routed = routeAllEdges(data.edges, nodes, data.width, data.height);
+    return routed.map((e, i) => ({
+      ...e,
+      isHot: Boolean(selected) && (e.from === selected || e.to === selected),
+      key: i,
+    }));
+  }, [data.edges, nodes, data.width, data.height, selected]);
 
   return (
     <div className="arch-root">
@@ -272,9 +697,6 @@ export default function ArchitectureCanvas({ data, accent = "#f97316" }) {
           aria-label="System architecture diagram"
         >
           <defs>
-            <marker id={`arch-arrow-${accent.replace("#", "")}`} viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-              <path d="M 1.5 1.5 L 8.5 5 L 1.5 8.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-            </marker>
             <filter id="arch-node-shadow" x="-20%" y="-20%" width="140%" height="140%">
               <feDropShadow dx="0" dy="2" stdDeviation="4" floodColor="#000" floodOpacity="0.35" />
             </filter>
@@ -282,7 +704,7 @@ export default function ArchitectureCanvas({ data, accent = "#f97316" }) {
 
           {data.groups.map((g) => (
             <g key={g.id} className="arch-group">
-              <rect x={g.x} y={g.y} width={g.w} height={g.h} rx={18} className="arch-group-rect" />
+              <rect x={g.x} y={g.y} width={g.w} height={g.h} rx={14} className="arch-group-rect" />
               <text x={g.x + 16} y={g.y + 26} className="arch-group-label">
                 {g.label}
               </text>
@@ -296,7 +718,6 @@ export default function ArchitectureCanvas({ data, accent = "#f97316" }) {
                 <path
                   d={e.path}
                   className="arch-edge-line"
-                  markerEnd={`url(#arch-arrow-${accent.replace("#", "")})`}
                   style={{ color: e.isHot ? accent : undefined }}
                 />
               </g>
@@ -304,7 +725,7 @@ export default function ArchitectureCanvas({ data, accent = "#f97316" }) {
           </g>
 
           <g className="arch-nodes">
-            {data.nodes.map((n) => {
+            {nodes.map((n) => {
               const isSel = selected === n.id;
               const isHot = hovered === n.id || isSel;
               const x = n.x - n.w / 2;
@@ -317,10 +738,17 @@ export default function ArchitectureCanvas({ data, accent = "#f97316" }) {
                   transform={`translate(${x} ${y})`}
                   tabIndex={0}
                   role="button"
-                  aria-label={`${n.label} — ${n.sub}`}
+                  aria-label={`${n.label} — ${n.sub}. Drag to reposition.`}
                   aria-pressed={isSel}
+                  onPointerDown={(ev) => onNodePointerDown(ev, n)}
+                  onPointerMove={(ev) => onNodePointerMove(ev, n)}
+                  onPointerUp={(ev) => onNodePointerUp(ev, n)}
                   onClick={(ev) => {
                     ev.stopPropagation();
+                    if (suppressClickRef.current) {
+                      suppressClickRef.current = false;
+                      return;
+                    }
                     setSelected(isSel ? null : n.id);
                   }}
                   onKeyDown={(ev) => {
@@ -372,7 +800,7 @@ export default function ArchitectureCanvas({ data, accent = "#f97316" }) {
         )}
       </div>
 
-      <p className="arch-hint">Scroll to zoom · Drag to pan · Click a node for details</p>
+      <p className="arch-hint">Scroll to zoom · Drag canvas to pan · Drag nodes to reposition · Click a node for details</p>
     </div>
   );
 }

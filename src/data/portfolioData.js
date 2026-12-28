@@ -161,7 +161,7 @@ export const projects = [
         { from: "rpi-backend", to: "sqlite", fromSide: "bottom", toSide: "top", label: "Persist" },
         { from: "rpi-backend", to: "saamp", fromSide: "left", toSide: "left", fromOffset: 10, waypoints: [[570, 270], [570, 520]], label: "Messages" },
         { from: "rpi-backend", to: "flask-ml", fromSide: "right", toSide: "right", fromOffset: 10, waypoints: [[770, 270], [770, 650]], label: "PAGES call" },
-        { from: "rpi-backend", to: "camp-ui", fromSide: "right", toSide: "left", fromOffset: -10, waypoints: [[760, 250], [760, 390]], label: "Serve UI" },
+        { from: "rpi-backend", to: "camp-ui", fromSide: "right", toSide: "top", fromOffset: -10, label: "Serve UI" },
         { from: "saamp", to: "emqx", fromSide: "left", toSide: "bottom", waypoints: [[545, 520], [545, 160], [800, 160]], label: "Prioritized MQTT" },
         { from: "emqx", to: "cloud-api", fromSide: "right", toSide: "top", waypoints: [[960, 85], [960, 200], [1120, 200]], label: "Sync" },
         { from: "cloud-api", to: "postgres", fromSide: "bottom", toSide: "top", label: "Store" },
