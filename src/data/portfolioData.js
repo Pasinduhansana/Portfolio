@@ -4,14 +4,23 @@
 import SmartCampBoxVideo from "../assets/videos/SmartCampBox-Intro.mp4";
 import Campbox_thumbnail from "../assets/images/camp-box/Thumbnail.webp";
 import Campbox_dashboard from "../assets/images/camp-box/dashboard1.webp";
-import Campbox_idea from "../assets/images/camp-box/idea.webp";
-import Campbox_proof from "../assets/images/camp-box/proof.webp";
-import Campbox_proof1 from "../assets/images/camp-box/proof1.webp";
+import Campbox_idea from "../assets/images/camp-box/Idea.webp";
+import Campbox_proof from "../assets/images/camp-box/Proof.webp";
+import Campbox_proof1 from "../assets/images/camp-box/Proof1.webp";
 import Campbox_mqtt from "../assets/images/camp-box/mqtt1.webp";
-import Campbox_camp from "../assets/images/camp-box/camp.webp";
-import Campbox_child from "../assets/images/camp-box/child.webp";
-import Campbox_child1 from "../assets/images/camp-box/child1.webp";
-import Campbox_api from "../assets/images/camp-box/api.webp";
+import Campbox_camp from "../assets/images/camp-box/Camp.webp";
+import Campbox_child from "../assets/images/camp-box/Child.webp";
+import Campbox_child1 from "../assets/images/camp-box/Child1.webp";
+import Campbox_api from "../assets/images/camp-box/API.webp";
+import Campbox_map from "../assets/images/camp-box/screenshots/cloud-disaster.png";
+import Campbox_registration from "../assets/images/camp-box/screenshots/camp-registration.png";
+import Campbox_network from "../assets/images/camp-box/screenshots/camp-network.png";
+import Campbox_flood from "../assets/images/camp-box/screenshots/camp-disaster.png";
+import Campbox_ml_confusion from "../assets/images/camp-box/screenshots/ml-confusion.png";
+import Campbox_ml_roc from "../assets/images/camp-box/screenshots/ml-roc.png";
+import Campbox_ml_altitude from "../assets/images/camp-box/screenshots/ml-altitude.png";
+import Campbox_terrain from "../assets/images/camp-box/screenshots/terrain.jpg";
+import Campbox_single_camp from "../assets/images/camp-box/screenshots/single-camp.png";
 
 import thinethHeroImg from "../assets/images/thineth-villa/Landing.webp";
 import thinethBookingImg from "../assets/images/thineth-villa/booking.webp";
@@ -173,9 +182,18 @@ export const projects = [
       images: [
         { url: Campbox_dashboard, caption: "Real-time data dashboard" },
         { url: Campbox_camp, caption: "Camp management interface" },
+        { url: Campbox_map, caption: "Relief operations grid — live camp nodes across Sri Lanka" },
+        { url: Campbox_registration, caption: "On-site registration with fingerprint & wristband QR" },
+        { url: Campbox_flood, caption: "Flood monitoring — sensors, weather & water level" },
+        { url: Campbox_network, caption: "Network monitor with SAAMP adaptive QoS" },
         { url: Campbox_mqtt, caption: "MQTT message routing" },
         { url: Campbox_idea, caption: "Key Concept architecture" },
         { url: Campbox_proof, caption: "Trained ML Models Insights" },
+        { url: Campbox_ml_confusion, caption: "Flood model confusion matrix (pre-event)" },
+        { url: Campbox_ml_roc, caption: "Flood prediction ROC curve" },
+        { url: Campbox_ml_altitude, caption: "Camp altitude risk analysis" },
+        { url: Campbox_terrain, caption: "Terrain topography for GIS watershed analysis" },
+        { url: Campbox_single_camp, caption: "Single camp operational view" },
         { url: Campbox_api, caption: "Flood intelligence API integration - First Unified API in Sri Lanka" },
         { url: Campbox_child1, caption: "Child education support - Focus Training" },
         { url: Campbox_child, caption: "Child education support - Cognitive Learning" },
