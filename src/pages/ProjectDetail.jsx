@@ -23,14 +23,18 @@ function ResourceLightbox({ item, type, onClose }) {
         </Button>
 
         {type === "video" ? (
-          <div className="lightbox-video">
-            <iframe
-              src={item.url}
-              title={item.caption}
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
-            />
-          </div>
+          /\.gif($|\?)/i.test(item.url) ? (
+            <img src={item.url} alt={item.caption} className="lightbox-image" />
+          ) : (
+            <div className="lightbox-video">
+              <iframe
+                src={item.url}
+                title={item.caption}
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+              />
+            </div>
+          )
         ) : (
           <img src={item.url} alt={item.caption} className="lightbox-image" />
         )}
@@ -206,7 +210,8 @@ export default function ProjectDetail() {
               How it fits together
             </h2>
             <p style={{ fontSize: 14, color: "var(--muted)", marginBottom: 28, maxWidth: 640, lineHeight: 1.7 }}>
-              Every node and connection below reflects the live implementation — from field sensors to edge inference, camp services, and cloud sync.
+              {proj.architecture.blurb ||
+                "Every node and connection below reflects the live implementation — hover a node for details."}
             </p>
             <ArchitectureCanvas data={proj.architecture} accent={proj.accent} />
           </div>

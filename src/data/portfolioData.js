@@ -98,6 +98,13 @@ import transportWindowImg from "../assets/images/transport-management/allocation
 import transportMobileImg from "../assets/images/transport-management/mobile_view.webp";
 import transportVideo from "../assets/videos/Transport Intro.mp4";
 
+import siOverview from "../assets/images/salesinsight/overview.png";
+import siOverview2 from "../assets/images/salesinsight/overview-2.png";
+import siSales from "../assets/images/salesinsight/sales.png";
+import siSalesDetail from "../assets/images/salesinsight/sales-detail.png";
+import siMobile from "../assets/images/salesinsight/mobile.png";
+import siWalkthrough from "../assets/images/salesinsight/walkthrough.gif";
+
 export const personal = {
   name: "Pasindu Hansana",
   role: "Full Stack Software Engineer",
@@ -152,6 +159,7 @@ export const projects = [
     architecture: {
       width: 1440,
       height: 840,
+      blurb: "Every node and connection below reflects the live implementation — from field sensors to edge inference, camp services, and cloud sync.",
       groups: [
         { id: "ext", label: "External Data Sources", x: 36, y: 28, w: 208, h: 128 },
         { id: "sensor", label: "Sensor Node", x: 36, y: 328, w: 208, h: 128 },
@@ -555,31 +563,107 @@ export const projects = [
     },
   },
   {
-    id: "thread-py",
-    title: "Thread_PY",
-    subtitle: "Supply Chain Automation Tool",
-    year: "2024",
-    tag: "Automation",
+    id: "salesinsight",
+    title: "SalesInsight",
+    subtitle: "Private Sales Analytics for HH4K",
+    year: "2026",
+    tag: "Client Project",
     featured: false,
-    type: "Automation",
-    color: "#1a1a2e",
-    accent: "#6366f1",
-    cover: "https://images.unsplash.com/photo-1553877522-43269d4ea984?w=1200&q=80",
-    summary: "An automation tool built for thread materials management using Excel-based data analysis. Automates email scraping, supplier communications, and identifies production continuation impact based on material shortfall analysis.",
-    description: `Thread_PY automates the analysis of thread material data from Excel spreadsheets to streamline supply chain operations.\n\nThe system performs automated email scraping for supplier information, sends automated notifications to suppliers about material requirements, and analyzes the production continuation impact based on identified shortfalls. This reduces manual procurement effort and enables faster decision-making in the supply chain.`,
+    type: "Data Analytics",
+    color: "#0b1220",
+    accent: "#3b82f6",
+    cover: siOverview,
+    summary:
+      "Offline-first sales intelligence dashboard built for Hung Hon (4K) Ltd (HH4K) — imports Excel workbooks locally, converts HKD→USD, and surfaces KPIs, trends, and top movers without a server.",
+    description: `SalesInsight is a fully client-side analytics workspace designed for Hung Hon (4K) Ltd (HH4K). Sales workbooks never leave the machine — parsing, filtering, and export all run in the browser.\n\nDrop an .xlsx file (or sync a folder), and the app validates Year / Month / Amount rows, stores snapshots in IndexedDB, and renders multi-dimensional dashboards: sales trends, product share, factory mix, top customers, and year-over-year movers. A configurable HKD→USD rate keeps reporting consistent with the client's finance process.\n\nSensitive commercial figures are redacted in all public screenshots. Architecture keeps ingestion, analytics, and presentation cleanly separated so the tool stays maintainable as reporting needs grow.`,
     role: "Developer",
-    team: ["Independent Project"],
+    team: ["Hung Hon (4K) Ltd (HH4K)"],
     supervisor: null,
-    tech: ["Python", "Excel", "Email Automation", "Data Analysis"],
+    tech: ["JavaScript", "SheetJS", "Chart.js", "ExcelJS", "IndexedDB", "File System Access API"],
     highlights: [
-      "Automated Excel-based data analysis",
-      "Supplier email scraping & automation",
-      "Production impact identification",
-      "Reduced manual procurement effort",
+      "100% offline — no server, data stays on-device",
+      "Excel import with validation & snapshot history",
+      "HKD→USD FX pipeline with client-configurable rate",
+      "KPI, trend, share & YoY mover dashboards",
+      "Multi-sheet Excel export via ExcelJS",
+      "Folder auto-sync using File System Access API",
     ],
+    problem:
+      "HH4K's sales reporting lived in large Excel workbooks that had to be opened, pivoted, and re-totaled by hand every period. Figures are commercially sensitive, so a cloud BI tool was not an option — and manual pivoting was slow and error-prone.",
+    solution:
+      "SalesInsight runs entirely in the browser: drop a workbook, and it validates rows, stores private snapshots, converts HKD→USD, and renders interactive KPI and trend dashboards. Export produces a structured multi-sheet report — all without uploading a single cell.",
+    architecture: {
+      width: 1440,
+      height: 720,
+      blurb: "Offline pipeline from local Excel sources through validation and analytics to on-device dashboards and multi-sheet export — no server in the path.",
+      groups: [
+        { id: "sources", label: "Sources", x: 32, y: 40, w: 200, h: 340, color: "#5B8DEF" },
+        { id: "ingest", label: "Ingestion", x: 292, y: 40, w: 200, h: 220, color: "#2DD4BF" },
+        { id: "store", label: "Persistence", x: 32, y: 420, w: 200, h: 220, color: "#A78BFA" },
+        { id: "engine", label: "Analytics Engine", x: 552, y: 40, w: 240, h: 580, color: "#F59E0B" },
+        { id: "ui", label: "Experience", x: 852, y: 40, w: 280, h: 580, color: "#F472B6" },
+        { id: "export", label: "Export", x: 1192, y: 40, w: 216, h: 220, color: "#34D399" },
+      ],
+      nodes: [
+        { id: "xlsx", label: "Excel Workbook", sub: "xlsx · local file", x: 132, y: 120, w: 160, h: 64, group: "sources", icon: "file", layer: "Source", color: "#5B8DEF", desc: "Client sales workbook (Year, Month, Amount HKD). Opened via file picker or drag-and-drop — never uploaded." },
+        { id: "cfg", label: "config.txt", sub: "FX · preferences", x: 132, y: 220, w: 160, h: 64, group: "sources", icon: "gear", layer: "Source", color: "#5B8DEF", desc: "Optional config for HKD→USD rate, default tab, top-N, and folder name. Imported once and remembered." },
+        { id: "folder", label: "Local Folder", sub: "Auto-load xlsx", x: 132, y: 320, w: 160, h: 64, group: "sources", icon: "folder", layer: "Source", color: "#5B8DEF", desc: "File System Access API folder sync — picks up new workbooks without re-selecting each file." },
+        { id: "parser", label: "Workbook Parser", sub: "SheetJS", x: 392, y: 120, w: 160, h: 64, group: "ingest", icon: "file", layer: "Ingest", color: "#2DD4BF", desc: "SheetJS reads xlsx/xls sheets, detects raw transaction headers, and extracts MAS/Brandix group lists." },
+        { id: "validate", label: "Row Validator", sub: "Year · Month · Amount", x: 392, y: 220, w: 160, h: 64, group: "ingest", icon: "filter", layer: "Ingest", color: "#2DD4BF", desc: "Skips invalid years/months/amounts, flags duplicates and blanks, and reports issues as toasts." },
+        { id: "idb", label: "IndexedDB", sub: "Import history", x: 132, y: 500, w: 160, h: 64, group: "store", icon: "database", layer: "Store", color: "#A78BFA", desc: "salesDash database stores each import snapshot plus config KV — reload any period with one click." },
+        { id: "fs", label: "Folder Sync", sub: "Write-back copy", x: 132, y: 600, w: 160, h: 64, group: "store", icon: "folder", layer: "Store", color: "#A78BFA", desc: "Optional original-file copy to a user-chosen folder when permission is granted." },
+        { id: "filters", label: "Filter Pipeline", sub: "Year · Cust · Fac", x: 672, y: 120, w: 160, h: 64, group: "engine", icon: "filter", layer: "Engine", color: "#F59E0B", desc: "Multi-select filters across year, month, group, customer, factory, and product drive every chart." },
+        { id: "fx", label: "FX Converter", sub: "HKD → USD", x: 672, y: 220, w: 160, h: 64, group: "engine", icon: "spark", layer: "Engine", color: "#F59E0B", desc: "Applies the client rate (default 0.1282) so all USD figures stay consistent; stored data remains HKD." },
+        { id: "agg", label: "Aggregations", sub: "Group · Sum · Share", x: 672, y: 320, w: 160, h: 64, group: "engine", icon: "chart", layer: "Engine", color: "#F59E0B", desc: "Groups filtered transactions by period, customer, product, factory, and rep for totals and shares." },
+        { id: "insights", label: "Insight Engine", sub: "MoM · YoY deltas", x: 672, y: 420, w: 160, h: 64, group: "engine", icon: "spark", layer: "Engine", color: "#F59E0B", desc: "Generates up to five plain-language business insights from period-over-period and year-over-year moves." },
+        { id: "search", label: "Search & Drill", sub: "Tables · dialogs", x: 672, y: 520, w: 160, h: 64, group: "engine", icon: "search", layer: "Engine", color: "#F59E0B", desc: "Free-text table search plus click-through drill dialogs for any charted dimension." },
+        { id: "overview", label: "Overview Tab", sub: "KPIs · trends", x: 992, y: 120, w: 160, h: 64, group: "ui", icon: "monitor", layer: "UI", color: "#F472B6", desc: "KPI cards, sales trend, product share, factory mix, quantity trend, and business insights." },
+        { id: "salesTab", label: "Sales Tab", sub: "Movers · RM", x: 992, y: 220, w: 160, h: 64, group: "ui", icon: "chart", layer: "UI", color: "#F472B6", desc: "Top increase/decrease companies and materials, buyer-vs-sales-account views, and rep breakdowns." },
+        { id: "charts", label: "Chart Studio", sub: "Chart.js", x: 992, y: 320, w: 160, h: 64, group: "ui", icon: "chart", layer: "UI", color: "#F472B6", desc: "Chart.js bar/line/doughnut rendering with month/year toggles, Top-N controls, and diverging colors." },
+        { id: "tables", label: "Data Tables", sub: "Sortable · search", x: 992, y: 420, w: 160, h: 64, group: "ui", icon: "table", layer: "UI", color: "#F472B6", desc: "Sortable HTML tables with live search, share %, and line counts for every dimension." },
+        { id: "filterBar", label: "Filter Bar", sub: "Multi-select", x: 992, y: 520, w: 160, h: 64, group: "ui", icon: "filter", layer: "UI", color: "#F472B6", desc: "Persistent filter chips for Year, Month, Group, Customer, Factory, Product with clear-all." },
+        { id: "exceljs", label: "Excel Export", sub: "ExcelJS workbook", x: 1300, y: 120, w: 160, h: 64, group: "export", icon: "file", layer: "Export", color: "#34D399", desc: "Builds a multi-sheet workbook: insights, charts, dimension summaries, filtered rows, and filters applied." },
+        { id: "download", label: "Download Report", sub: "xlsx · multi-sheet", x: 1300, y: 220, w: 160, h: 64, group: "export", icon: "download", layer: "Export", color: "#34D399", desc: "One-click xlsx download of the current filtered view for finance and management review." },
+      ],
+      edges: [
+        { from: "xlsx", to: "parser", fromSide: "right", toSide: "left", label: "Open file" },
+        { from: "cfg", to: "parser", fromSide: "right", toSide: "left", waypoints: [[270, 220], [270, 150]], label: "Prefs" },
+        { from: "folder", to: "parser", fromSide: "right", toSide: "left", waypoints: [[270, 320], [270, 160]], label: "Sync" },
+        { from: "parser", to: "validate", fromSide: "bottom", toSide: "top", label: "Rows" },
+        { from: "validate", to: "filters", fromSide: "right", toSide: "left", label: "Transactions" },
+        { from: "validate", to: "idb", fromSide: "left", toSide: "right", waypoints: [[280, 220], [280, 500]], label: "Snapshot" },
+        { from: "idb", to: "filters", fromSide: "right", toSide: "left", waypoints: [[300, 500], [300, 140], [560, 140]], label: "Reload" },
+        { from: "fs", to: "folder", fromSide: "top", toSide: "bottom", label: "Write" },
+        { from: "filters", to: "fx", fromSide: "bottom", toSide: "top", label: "Filter" },
+        { from: "fx", to: "agg", fromSide: "bottom", toSide: "top", label: "USD" },
+        { from: "agg", to: "insights", fromSide: "bottom", toSide: "top", label: "Periods" },
+        { from: "agg", to: "charts", fromSide: "right", toSide: "left", label: "Series" },
+        { from: "agg", to: "tables", fromSide: "right", toSide: "left", waypoints: [[830, 320], [830, 420]], label: "Rows" },
+        { from: "insights", to: "overview", fromSide: "right", toSide: "left", label: "Narratives" },
+        { from: "charts", to: "overview", fromSide: "top", toSide: "bottom", waypoints: [[992, 300], [940, 300], [940, 152]], label: "Render" },
+        { from: "charts", to: "salesTab", fromSide: "left", toSide: "right", waypoints: [[940, 320], [940, 250]], label: "Movers" },
+        { from: "tables", to: "salesTab", fromSide: "left", toSide: "right", waypoints: [[940, 420], [940, 252]], label: "Detail" },
+        { from: "filterBar", to: "filters", fromSide: "left", toSide: "right", waypoints: [[900, 520], [900, 140], [760, 140]], label: "Query" },
+        { from: "search", to: "tables", fromSide: "right", toSide: "left", waypoints: [[830, 520], [830, 440]], label: "Match" },
+        { from: "agg", to: "exceljs", fromSide: "right", toSide: "left", waypoints: [[840, 300], [840, 80], [1200, 80]], label: "Export data" },
+        { from: "exceljs", to: "download", fromSide: "bottom", toSide: "top", label: "Blob" },
+      ],
+    },
     resources: {
-      images: [],
-      videos: [],
+      images: [
+        { url: siOverview, caption: "Overview dashboard — KPIs, trend & share (figures redacted)" },
+        { url: siOverview2, caption: "Business insights & year cards (figures redacted)" },
+        { url: siSales, caption: "Sales tab — top movers and material deltas (figures redacted)" },
+        { url: siSalesDetail, caption: "Material drop / increase views (figures redacted)" },
+        { url: siMobile, caption: "Mobile layout — filters and year cards" },
+      ],
+      videos: [
+        {
+          url: siWalkthrough,
+          thumbnail: siOverview,
+          caption: "Walkthrough — overview → sales (sales figures blurred)",
+        },
+      ],
     },
   },
 ];
