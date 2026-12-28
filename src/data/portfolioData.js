@@ -22,6 +22,20 @@ import Campbox_ml_altitude from "../assets/images/camp-box/screenshots/ml-altitu
 import Campbox_terrain from "../assets/images/camp-box/screenshots/terrain.jpg";
 import Campbox_single_camp from "../assets/images/camp-box/screenshots/single-camp.png";
 
+import wild_home from "../assets/images/wildartbyvinod/home.webp";
+import wild_about from "../assets/images/wildartbyvinod/about.webp";
+import wild_archive from "../assets/images/wildartbyvinod/CollectionView.webp";
+import wild_archive1 from "../assets/images/wildartbyvinod/CollectionView1.webp";
+import wild_expeditions from "../assets/images/wildartbyvinod/expeditions.webp";
+import wild_courses from "../assets/images/wildartbyvinod/courses.webp";
+import wild_awards from "../assets/images/wildartbyvinod/Awards.webp";
+import wild_inquiry from "../assets/images/wildartbyvinod/inquary.webp";
+import wild_mobile from "../assets/images/wildartbyvinod/mobile.webp";
+import wild_admin_dash from "../assets/images/wildartbyvinod/admindashboard.webp";
+import wild_admin_gallery from "../assets/images/wildartbyvinod/admingallery.webp";
+import wild_admin_collection from "../assets/images/wildartbyvinod/admincollection.webp";
+import wild_video from "../assets/images/wildartbyvinod/WildArt by Vinod Intro.mp4";
+
 import thinethHeroImg from "../assets/images/thineth-villa/Landing.webp";
 import thinethBookingImg from "../assets/images/thineth-villa/booking.webp";
 import thinethContactImg from "../assets/images/thineth-villa/contactus.webp";
@@ -492,6 +506,51 @@ export const projects = [
       ],
       videos: [
         { url: transportVideo, thumbnail: transportHeroImg, caption: "Employee Transport Management Walkthrough" },
+      ],
+    },
+  },
+  {
+    id: "wildlife-by-vinod",
+    title: "Wildlife by Vinod",
+    subtitle: "Cinematic Wildlife Photography Platform",
+    year: "2026",
+    tag: "Client Project",
+    featured: true,
+    type: "Full Stack / Next.js",
+    color: "#0f1410",
+    accent: "#4ade80",
+    cover: wild_home,
+    summary: "Built a cinematic wildlife photography portfolio and CMS for Wild Art by Vinod — featuring a polished public site (archive, expeditions, courses, field notes) and a full admin panel for managing media, content, and print enquiries, with images stored on Cloudflare R2.",
+    description: `Wildlife by Vinod is a cinematic photography platform for wildlife artist Vinod — designed to showcase expeditions, collections, courses, and awards with a premium scrolling experience.\n\nThe public site is built on Next.js 16 (App Router) with Framer Motion, GSAP, and Lenis for smooth cinematic transitions. A MongoDB-backed admin CMS manages media, home content, expeditions, field notes, and dispatches. Images are stored in Cloudflare R2 (S3-compatible) and served through a secure backend proxy with zero egress fees on the free tier.\n\nAdditional features include print enquiry forwarding via FormsList, Resend email support, right-click content protection, JSON-LD SEO, and responsive mobile layouts.`,
+    role: "Full Stack Developer",
+    team: ["NexCode", "Wild Art by Vinod"],
+    supervisor: null,
+    tech: ["Next.js", "React", "TypeScript", "MongoDB", "Cloudflare R2", "Framer Motion", "GSAP", "Tailwind CSS", "Resend"],
+    highlights: [
+      "Cinematic scroll experience with GSAP & Lenis",
+      "MongoDB-backed admin CMS for all site content",
+      "Cloudflare R2 image storage with secure proxy",
+      "Public archive, expeditions, courses & print enquiry flows",
+    ],
+    problem: "Wildlife photographers need a premium online presence that does justice to their work — but off-the-shelf galleries lack CMS control, secure media storage, and the cinematic feel required for expedition storytelling.",
+    solution: "A custom Next.js platform pairs a cinematic public site with a full admin CMS. Content and media stay fully manageable, images live on Cloudflare R2 behind a secure proxy, and motion design (GSAP/Lenis) delivers a film-like browsing experience across desktop and mobile.",
+    resources: {
+      images: [
+        { url: wild_home, caption: "Cinematic homepage hero" },
+        { url: wild_archive, caption: "Photography archive collection view" },
+        { url: wild_archive1, caption: "Archive lightbox browsing" },
+        { url: wild_expeditions, caption: "Expeditions storytelling page" },
+        { url: wild_courses, caption: "Photography courses & wildlife tours" },
+        { url: wild_about, caption: "About the artist" },
+        { url: wild_awards, caption: "Awards & recognition" },
+        { url: wild_inquiry, caption: "Print enquiry flow" },
+        { url: wild_mobile, caption: "Responsive mobile layout" },
+        { url: wild_admin_dash, caption: "Admin dashboard" },
+        { url: wild_admin_gallery, caption: "Admin media gallery" },
+        { url: wild_admin_collection, caption: "Admin collection manager" },
+      ],
+      videos: [
+        { url: wild_video, thumbnail: wild_home, caption: "Wild Art by Vinod — site intro" },
       ],
     },
   },
