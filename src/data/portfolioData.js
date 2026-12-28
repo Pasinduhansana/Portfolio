@@ -130,12 +130,12 @@ export const projects = [
       width: 1440,
       height: 840,
       groups: [
-        { id: "ext", label: "External Data Sources", x: 40, y: 40, w: 200, h: 120 },
-        { id: "sensor", label: "Sensor Node", x: 40, y: 300, w: 200, h: 200 },
-        { id: "edge", label: "Edge Gateway — Intel NUC", x: 300, y: 260, w: 240, h: 420 },
-        { id: "bus", label: "Message Bus", x: 640, y: 30, w: 320, h: 110 },
-        { id: "camp", label: "Camp Node — Raspberry Pi 5", x: 580, y: 180, w: 400, h: 600 },
-        { id: "cloud", label: "Cloud — AWS VM", x: 1040, y: 180, w: 370, h: 600 },
+        { id: "ext", label: "External Data Sources", x: 36, y: 28, w: 208, h: 128 },
+        { id: "sensor", label: "Sensor Node", x: 36, y: 328, w: 208, h: 128 },
+        { id: "edge", label: "Edge Gateway — Intel NUC", x: 316, y: 268, w: 208, h: 348 },
+        { id: "bus", label: "Message Bus", x: 696, y: 13, w: 208, h: 128 },
+        { id: "camp", label: "Camp Node — Raspberry Pi 5", x: 568, y: 188, w: 388, h: 518 },
+        { id: "cloud", label: "Cloud — AWS VM", x: 1016, y: 188, w: 388, h: 388 },
       ],
       nodes: [
         { id: "ext-apis", label: "External APIs", sub: "Open-Meteo · ArcGIS · Overpass", x: 140, y: 100, w: 160, h: 64, group: "ext", icon: "cloud", layer: "Field", desc: "Live weather, elevation, and geographic data ingested from Open-Meteo, ArcGIS, Overpass, Nominatim, and Open-Elevation." },
