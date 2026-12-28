@@ -12,8 +12,8 @@ export default function About() {
         style={{ position: "absolute", right: "-10%", top: "20%", width: 500, height: 500, borderRadius: "50%", background: "radial-gradient(circle, var(--hero-glow) 0%, transparent 70%)", pointerEvents: "none", zIndex: 0 }}
       />
 
-      <div style={{ maxWidth: 1280, margin: "0 auto", padding: "0 24px", position: "relative", zIndex: 1 }}>
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 80, alignItems: "start" }} className="about-grid">
+      <div className="site-container" style={{ position: "relative", zIndex: 1 }}>
+        <div className="about-grid">
 
           <div>
             <p className="reveal" style={{ fontSize: 11, fontWeight: 600, letterSpacing: "0.18em", textTransform: "uppercase", color: "var(--accent)", marginBottom: 16 }}>About</p>
@@ -49,7 +49,7 @@ export default function About() {
         </div>
       </div>
 
-      <style>{`@media(max-width:768px){.about-grid{grid-template-columns:1fr!important;gap:48px!important}}`}</style>
+      <style>{`.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}@media(max-width:1100px){.about-grid{gap:48px}}@media(max-width:768px){.about-grid{grid-template-columns:1fr!important;gap:40px!important}}`}</style>
     </section>
   );
 }

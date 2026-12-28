@@ -9,8 +9,8 @@ export default function Contact() {
 
   return (
     <section id="contact" ref={ref} style={{ padding: "120px 0", borderTop: "1px solid var(--border)" }}>
-      <div style={{ maxWidth: 1280, margin: "0 auto", padding: "0 24px" }}>
-        <div className="reveal" style={{ position: "relative", borderRadius: 20, border: "1px solid var(--border)", background: "var(--surface)", padding: "64px 48px", overflow: "hidden", textAlign: "center" }}>
+      <div className="site-container">
+        <div className="reveal contact-card" style={{ position: "relative", borderRadius: 20, border: "1px solid var(--border)", background: "var(--surface)", overflow: "hidden", textAlign: "center" }}>
           <div style={{ position: "absolute", top: "50%", left: "50%", transform: "translate(-50%,-50%)", width: 700, height: 300, borderRadius: "50%", background: "radial-gradient(ellipse, var(--hero-glow) 0%, transparent 70%)", pointerEvents: "none" }} />
 
           <p className="reveal section-label">Get in touch</p>
