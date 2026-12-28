@@ -56,6 +56,56 @@ const ICONS = {
       <path d="M8.5 6H14a4 4 0 0 1 0 8H9a4 4 0 0 0 0 8h6.5" />
     </>
   ),
+  file: (
+    <>
+      <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+      <path d="M14 3v5h5" />
+    </>
+  ),
+  folder: (
+    <>
+      <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+    </>
+  ),
+  gear: (
+    <>
+      <circle cx="12" cy="12" r="3" />
+      <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+    </>
+  ),
+  filter: (
+    <>
+      <path d="M4 5h16l-6 7v5l-4 2v-7z" />
+    </>
+  ),
+  chart: (
+    <>
+      <path d="M4 19V9M10 19V5M16 19v-7M22 19H2" />
+    </>
+  ),
+  table: (
+    <>
+      <rect x="3" y="4" width="18" height="16" rx="2" />
+      <path d="M3 10h18M9 10v10" />
+    </>
+  ),
+  download: (
+    <>
+      <path d="M12 4v10M8 10l4 4 4-4" />
+      <path d="M4 18h16" />
+    </>
+  ),
+  search: (
+    <>
+      <circle cx="11" cy="11" r="6" />
+      <path d="M16 16l4 4" />
+    </>
+  ),
+  spark: (
+    <>
+      <path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z" />
+    </>
+  ),
 };
 
 const GRID = 6;
@@ -653,6 +703,9 @@ export default function ArchitectureCanvas({ data, accent = "#f97316" }) {
 
   const selNode = selected ? nodeMap[selected] : null;
 
+  const groupColor = (g) => g?.color || accent;
+  const nodeColor = (n) => n?.color || groupColor(data.groups.find((g) => g.id === n?.group));
+
   const edges = useMemo(() => {
     const routed = routeAllEdges(data.edges, nodes, data.width, data.height);
     return routed.map((e, i) => ({
@@ -668,7 +721,7 @@ export default function ArchitectureCanvas({ data, accent = "#f97316" }) {
         <div className="arch-legend">
           {data.groups.map((g) => (
             <span key={g.id} className="arch-legend-item">
-              <span className="arch-legend-dot" style={{ background: accent, opacity: 0.35 + 0.65 * (data.groups.indexOf(g) / Math.max(1, data.groups.length - 1)) }} />
+              <span className="arch-legend-dot" style={{ background: groupColor(g) }} />
               {g.label.split(" — ")[0]}
             </span>
           ))}
@@ -702,14 +755,25 @@ export default function ArchitectureCanvas({ data, accent = "#f97316" }) {
             </filter>
           </defs>
 
-          {data.groups.map((g) => (
-            <g key={g.id} className="arch-group">
-              <rect x={g.x} y={g.y} width={g.w} height={g.h} rx={14} className="arch-group-rect" />
-              <text x={g.x + 16} y={g.y + 26} className="arch-group-label">
-                {g.label}
-              </text>
-            </g>
-          ))}
+          {data.groups.map((g) => {
+            const c = groupColor(g);
+            return (
+              <g key={g.id} className="arch-group">
+                <rect
+                  x={g.x}
+                  y={g.y}
+                  width={g.w}
+                  height={g.h}
+                  rx={14}
+                  className="arch-group-rect"
+                  style={{ stroke: c, strokeOpacity: 0.45, fill: c, fillOpacity: 0.04 }}
+                />
+                <text x={g.x + 16} y={g.y + 26} className="arch-group-label" style={{ fill: c, opacity: 0.85 }}>
+                  {g.label}
+                </text>
+              </g>
+            );
+          })}
 
           <g className="arch-edges">
             {edges.map((e) => (
@@ -718,7 +782,7 @@ export default function ArchitectureCanvas({ data, accent = "#f97316" }) {
                 <path
                   d={e.path}
                   className="arch-edge-line"
-                  style={{ color: e.isHot ? accent : undefined }}
+                  style={e.isHot ? { color: accent } : undefined}
                 />
               </g>
             ))}
@@ -728,6 +792,7 @@ export default function ArchitectureCanvas({ data, accent = "#f97316" }) {
             {nodes.map((n) => {
               const isSel = selected === n.id;
               const isHot = hovered === n.id || isSel;
+              const c = nodeColor(n);
               const x = n.x - n.w / 2;
               const y = n.y - n.h / 2;
               return (
@@ -766,9 +831,19 @@ export default function ArchitectureCanvas({ data, accent = "#f97316" }) {
                     rx={14}
                     className="arch-node-rect"
                     filter={isHot ? "url(#arch-node-shadow)" : undefined}
-                    style={isHot ? { stroke: accent } : undefined}
+                    style={isHot ? { stroke: c } : undefined}
                   />
-                  <g className="arch-node-icon" transform="translate(14 16)" style={{ color: isHot ? accent : undefined }}>
+                  <rect
+                    width={4}
+                    height={n.h}
+                    rx={2}
+                    x={0}
+                    y={0}
+                    fill={c}
+                    opacity={isHot ? 1 : 0.7}
+                    style={{ pointerEvents: "none" }}
+                  />
+                  <g className="arch-node-icon" transform="translate(14 16)" style={{ color: isHot ? c : undefined }}>
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
                       {ICONS[n.icon] || ICONS.server}
                     </svg>
@@ -790,7 +865,7 @@ export default function ArchitectureCanvas({ data, accent = "#f97316" }) {
             <button type="button" className="arch-panel-close" aria-label="Close detail" onClick={() => setSelected(null)}>
               ×
             </button>
-            <span className="arch-panel-layer" style={{ color: accent }}>
+            <span className="arch-panel-layer" style={{ color: selNode ? nodeColor(selNode) : accent }}>
               {selNode.layer}
             </span>
             <h4 className="arch-panel-title">{selNode.label}</h4>
